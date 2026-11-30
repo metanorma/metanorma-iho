@@ -11,6 +11,20 @@ module Metanorma
         register_render "Metanorma::Iho::Document::Root",
                         :render_standard_document
 
+        # --- Flavor theme wiring ---
+
+        # The flavor's own theme dir, loaded through the same
+        # Theme.from_theme_dir path the harness's theme_override seam
+        # uses (BaseRenderer#load_theme_override): IHO rendering reads
+        # this gem's theme.yaml + assets/ + templates/ directly and
+        # never falls back to the engine's data/themes copies. An
+        # explicit `theme:` passed to Generator.generate still wins.
+        def resolve_theme
+          return load_theme_override(@theme_override) if @theme_override
+
+          Metanorma::Html::Theme.from_theme_dir(THEME_DIR)
+        end
+
         # IHO cover matter: document identity strapline, development
         # stage and publisher line, content-equivalent to the former
         # isodoc title page (html_iho_titlepage.html).

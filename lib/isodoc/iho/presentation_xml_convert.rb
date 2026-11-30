@@ -4,6 +4,11 @@ require "metanorma-generic"
 
 module IsoDoc
   module Iho
+    # The canonical theme home carrying the flavor's publisher marks:
+    # lib/metanorma/iho/themes/iho/assets/ (metanorma-iho#616).
+    LOGO_DIR = File.expand_path("../../metanorma/iho/themes/iho/assets",
+                                __dir__).freeze
+
     class PresentationXMLConvert < IsoDoc::Generic::PresentationXMLConvert
       def initialize(options)
         super
@@ -191,15 +196,27 @@ module IsoDoc
         iho = bibdata.at(ns("./contributor[role/@type = 'publisher']/" \
                   "organization[abbreviation = 'IHO']")) or return
         lang = %w(en fr es).include?(@lang) ? @lang : "en"
-        svgs = { full: svg_load("logo", "iho-logo_iho-#{lang}.svg"),
-                 desc: svg_load("logo", "iho-logo_iho-tile-desc-#{lang}.svg"),
-                 mark: svg_load("logo", "iho-logo_iho-tile-mark-#{lang}.svg"),
-                 sign: svg_load("logo", "iho-logo_iho-tile-sign.svg") }
+        svgs = { full: logo_svg("iho-logo_iho-#{lang}.svg"),
+                 desc: logo_svg("iho-logo_iho-tile-desc-#{lang}.svg"),
+                 mark: logo_svg("iho-logo_iho-tile-mark-#{lang}.svg"),
+                 sign: logo_svg("iho-logo_iho-tile-sign.svg") }
         svgs.each do |k, v|
           iho << <<~XML
             <logo type="#{k}"><image src="" mimetype="image/svg+xml">#{v}</image></logo>
           XML
         end
+      end
+
+      # The flavor's marks live in the canonical theme home
+      # (lib/metanorma/iho/themes/iho/assets/, metanorma-iho#616); the
+      # legacy isodoc cover pipeline reads the same files from there.
+      # Same load semantics as IsoDoc's svg_load: nil when the file is
+      # missing, XML prolog stripped for inline embedding.
+      def logo_svg(filename)
+        path = File.join(LOGO_DIR, filename)
+        return unless File.exist?(path)
+
+        File.read(path).sub('<?xml version="1.0" encoding="UTF-8"?>', "")
       end
 
       include Init
