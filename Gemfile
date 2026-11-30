@@ -14,3 +14,7 @@ gem "metanorma-iso", github: "metanorma/metanorma-iso", branch: "main"
 gem "metanorma-generic", github: "metanorma/metanorma-generic", branch: "main"
 gem "metanorma-utils", "~> 2.0"
 gem "metanorma-plugin-lutaml", github: "metanorma/metanorma-plugin-lutaml", branch: "main"
+
+# kaleidl loads the LADL label-style profile carried as data under lib/
+# (metanorma-document#215 item 5); dev-bundle test dependency only
+gem "kaleidl", "~> 0.1"
