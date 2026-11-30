@@ -259,7 +259,9 @@
 						<xsl:with-param name="num" select="$num"/>
 					</xsl:call-template>
 
-					<xsl:call-template name="inner-cover-page"/>
+					<xsl:call-template name="inner-cover-pages">
+						<xsl:with-param name="num" select="$num"/>
+					</xsl:call-template>
 
 					<xsl:variable name="updated_xml_with_pages">
 						<xsl:call-template name="processPrefaceAndMainSectionsIHO_items"/>
@@ -878,7 +880,7 @@
 	<!-- ============================= -->
 
 	<!-- element with title -->
-	<xsl:template match="*[mn:title or mn:fmt-title]" mode="contents">
+	<xsl:template match="*[mn:title or mn:fmt-title]" mode="contents" name="title_contents">
 		<xsl:variable name="level">
 			<xsl:call-template name="getLevel">
 				<xsl:with-param name="depth" select="mn:fmt-title/@depth | mn:title/@depth"/>
@@ -3016,6 +3018,13 @@
 	<xsl:template name="cover-pages">
 		<xsl:param name="num"/>
 		<xsl:call-template name="cover-page">
+			<xsl:with-param name="num" select="$num"/>
+		</xsl:call-template>
+	</xsl:template>
+
+	<xsl:template name="inner-cover-pages">
+		<xsl:param name="num"/>
+		<xsl:call-template name="inner-cover-page">
 			<xsl:with-param name="num" select="$num"/>
 		</xsl:call-template>
 	</xsl:template>
