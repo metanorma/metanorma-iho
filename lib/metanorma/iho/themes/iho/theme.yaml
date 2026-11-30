@@ -32,8 +32,77 @@ cover_separator_color: "rgba(0,170,169,0.3)"
 publishers:
   - "IHO"
 publisher_name: "IHO"
-logos_light:
-  "IHO": "iho-logo.svg"
+
+# Publisher marks: one record per file (metanorma-document logo records
+# schema). IHO is a trilingual publisher: the cover, tile-desc and
+# tile-mark marks exist per official language (en, fr, es), the tile-sign
+# mark is language-neutral, and iho-logo.svg is the language-neutral
+# cover fallback matching every document language. No dark variants
+# exist (metanorma-iho#616).
+logos:
+  - publisher: IHO
+    use: cover
+    style: color-light
+    lang: en
+    file: iho-logo_iho-en.svg
+  - publisher: IHO
+    use: cover
+    style: color-light
+    lang: fr
+    file: iho-logo_iho-fr.svg
+  - publisher: IHO
+    use: cover
+    style: color-light
+    lang: es
+    file: iho-logo_iho-es.svg
+  - publisher: IHO
+    use: cover
+    style: color-light
+    file: iho-logo.svg
+  - publisher: IHO
+    use: tile-desc
+    style: color-light
+    lang: en
+    file: iho-logo_iho-tile-desc-en.svg
+  - publisher: IHO
+    use: tile-desc
+    style: color-light
+    lang: fr
+    file: iho-logo_iho-tile-desc-fr.svg
+  - publisher: IHO
+    use: tile-desc
+    style: color-light
+    lang: es
+    file: iho-logo_iho-tile-desc-es.svg
+  - publisher: IHO
+    use: tile-mark
+    style: color-light
+    lang: en
+    file: iho-logo_iho-tile-mark-en.svg
+  - publisher: IHO
+    use: tile-mark
+    style: color-light
+    lang: fr
+    file: iho-logo_iho-tile-mark-fr.svg
+  - publisher: IHO
+    use: tile-mark
+    style: color-light
+    lang: es
+    file: iho-logo_iho-tile-mark-es.svg
+  - publisher: IHO
+    use: tile-sign
+    style: color-light
+    file: iho-logo_iho-tile-sign.svg
+
+# The cover and header slots draw the cover mark: the document
+# language's mark when one exists, the language-neutral mark otherwise.
+logo_slots:
+  - slot: cover
+    use: cover
+    style: color-light
+  - slot: header
+    use: cover
+    style: color-light
 
 # Section ordering
 preface_order:
