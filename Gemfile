@@ -7,7 +7,7 @@ gemspec
 gem "pubid", "~> 2.0"
 gem "isodoc", "~> 3.7.9"
 gem "isodoc-i18n", github: "metanorma/isodoc-i18n", branch: "main"
-gem "metanorma-standoc", "~> 3.5.7"
+gem "metanorma-standoc", "~> 3.5.42"
 gem "metanorma-document", "~> 0.5.15"
 gem "metanorma-core", github: "metanorma/metanorma-core", branch: "main"
 gem "metanorma-iso", github: "metanorma/metanorma-iso", branch: "main"
