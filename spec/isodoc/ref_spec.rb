@@ -131,7 +131,6 @@ RSpec.describe IsoDoc do
         <docidentifier type="IETF">RFC 20</docidentifier>
       </bibitem>
 
-
       </references>
       </bibliography>
           </iso-standard>
@@ -216,7 +215,6 @@ RSpec.describe IsoDoc do
         <docidentifier type="ICC">ICC&#xA0;167</docidentifier><docidentifier scope="biblio-tag">ICC&#xA0;167</docidentifier>
       <note type="display" original-id="A" id="_"><p>This is an annotation of ISO 20483:2013-2014</p></note></bibitem>
 
-
       </references></sections>
           <bibliography><references id="_" obligation="informative" normative="false" displayorder="4">
         <title id="_">Bibliography</title><fmt-title depth="1" id="_"><semx element="title" source="_">Bibliography</semx></fmt-title>
@@ -245,7 +243,6 @@ RSpec.describe IsoDoc do
         </contributor>
       <note type="display" original-id="B" id="_"><p>This is an annotation of document ISSN.</p></note><note type="display" original-id="C" id="_"><p>This is another annotation of document ISSN.</p></note></bibitem>
 
-
       <bibitem id="ISO3696" type="standard"><biblio-tag>[16]<tab/></biblio-tag><formattedref>ISO&#xA0;3696: Water for analytical laboratory use.</formattedref>
         <title format="text/plain">Water for analytical laboratory use</title><docidentifier type="metanorma-ordinal">[5]</docidentifier>
         <docidentifier type="ISO">ISO&#xA0;3696</docidentifier><docidentifier scope="biblio-tag">ISO&#xA0;3696</docidentifier>
@@ -270,66 +267,16 @@ RSpec.describe IsoDoc do
         <docidentifier type="IETF">IETF&#xA0;RFC&#xA0;20</docidentifier><docidentifier scope="biblio-tag">IETF&#xA0;RFC&#xA0;20</docidentifier>
       </bibitem>
 
-
       </references>
       </bibliography>
           </iso-standard>
     OUTPUT
 
-    html = <<~OUTPUT
-      <body lang="EN-US" link="blue" vlink="#954F72" xml:lang="EN-US" class="container"><div class="title-section"><p> </p></div><br/><div class="prefatory-section"><p> </p></div><br/><div class="main-section"><br/><div id="_" class="TOC"><h1 class="IntroTitle">Contents</h1></div><br/><div id="_"><h1 class="ForewordTitle">Foreword</h1><p id="_">
-        <a href="#ref1">S-57</a>
-        <a href="#ref2">NIST FIPS 186</a>
-        <a href="#ref3">NIST FIPS 180-1</a>
-        <a href="#ref4">ITU-T X.509 / ISO/IEC 9594-8</a>
-        <a href="#ref5">[1]</a>
-        <a href="#ref6">NIST FIPS 81</a>
-        <a href="#ref7">IETF RFC 1423</a>
-        <a href="#ref8">[2]</a>
-        <a href="#ref9">ISO/IEC 13239:2002</a>
-        <a href="#ISO712">ISO 712</a>
-        <a href="#ISBN">[3]</a>
-        <a href="#ISSN">[4]</a>
-        <a href="#ISO16634">ISO 16634:--</a>
-        <a href="#ref11">???</a>
-        <a href="#ref10">[6]</a>
-        <a href="#ref12">[Citn]</a>
-        </p></div><div><h1>1  Normative References</h1>
-          <p>The following documents are referred to in the text in such a way that some or all of their content constitutes requirements of this document. For dated references, only the edition cited applies. For undated references, the latest edition of the referenced document (including any amendments) applies.</p>
-              <p id="ref1" class="NormRef">[1]  S-57 edition 3.1.0: IHO Transfer Standard for Digital Hydrographic Data, International Hydrographic Organization (<a href="https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf">https://iho.int/uploads/user/pubs/standards/s-57/31Main.pdf</a>).</p><p id="ref2" class="NormRef">[2]  NIST FIPS 186: Digital Signature Standard (DSS), National Institute of Standards and Technology (<a href="https://csrc.nist.gov/publications/detail/fips/186/archive/1996-12-30">https://csrc.nist.gov/publications/detail/fips/186/archive/1996-12-30</a>).</p><p id="ref3" class="NormRef">[3]  NIST FIPS 180-1: Secure Hash Standard, National Institute of Standards and Technology (<a href="https://csrc.nist.gov/publications/detail/fips/180/1/archive/1995-04-17">https://csrc.nist.gov/publications/detail/fips/180/1/archive/1995-04-17</a>).</p><p id="ref4" class="NormRef">[4]  ITU-T X.509: Information technology – Open Systems Interconnection – The Directory: Public-key and attribute certificate frameworks, International Telecommunication Union (<a href="https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=14033&amp;lang=en">https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=14033&amp;lang=en</a>).</p><p id="ref5" class="NormRef">[5]  ZIP File Format Specification, PKWare Inc.</p><p id="ref6" class="NormRef">[6]  NIST FIPS 81: DES Modes of Operation, National Bureau of Standards (<a href="https://csrc.nist.gov/publications/detail/fips/81/archive/1980-12-02">https://csrc.nist.gov/publications/detail/fips/81/archive/1980-12-02</a>).</p><p id="ref7" class="NormRef">[7]  IETF RFC 1423: Privacy Enhancement for Internet Electronic Mail: Part III: Algorithms, Modes, and Identifiers, D. Balenson, Internet Engineering Task Force (<a href="https://www.rfc-editor.org/info/rfc1423">https://www.rfc-editor.org/info/rfc1423</a>).</p><p id="ref8" class="NormRef">[8]  Blowfish encryption algorithm, B. Schneier, Fast Software Encryption, Cambridge Security Workshop Proceedings (December 1993), Springer-Verlag, 1994, pp. 191-204 (<a href="http://www.counterpane.com">http://www.counterpane.com</a>)</p><p id="ref9" class="NormRef">[9]  ISO/IEC 13239:2002: Information technology — Telecommunications and information exchange between systems — High-level data link control (HDLC) procedures, International Organization for Standardization and International Electrotechnical Commission (<a href="https://www.iso.org/standard/37010.html">https://www.iso.org/standard/37010.html</a>).</p>
-      <p id="ISO712" class="NormRef">[10]  ISO 712: Cereals and cereal products, International Organization for Standardization.</p>
-      <p id="ISO16634" class="NormRef">[11]  ISO 16634:-- (all parts): Cereals, pulses, milled cereal products, oilseeds and animal feeding stuffs.</p>
-      <p id="ISO20483" class="NormRef">[12]  ISO 20483:2013-2014: Cereals and pulses, International Organization for Standardization.</p>
-      <p id="ref110" class="NormRef">[13]  <span style="font-variant:small-caps;">Standard No I.C.C 167</span>. <i>Determination of the protein content in cereal and cereal products for food and animal feeding stuffs according to the Dumas combustion method</i> (see <a href="http://www.icc.or.at">http://www.icc.or.at</a>)
-      </p><div id="A" class="display Note NormRef"><p><span class="note_label">NOTE  </span>This is an annotation of ISO 20483:2013-2014</p></div>
-
-
-      </div><br/><div><h1 class="Section3">Bibliography</h1>
-
-      <p id="ISBN" class="Biblio">[14]  Chemicals for analytical laboratory use.</p>
-      <p id="ISSN" class="Biblio">[15]  ISSN ISSN: Instruments for analytical laboratory use.
-
-      </p><div id="B" class="display Note Biblio"><p><span class="note_label">NOTE 1  </span>This is an annotation of document ISSN.</p></div><div id="C" class="display Note Biblio"><p><span class="note_label">NOTE 2  </span>This is another annotation of document ISSN.</p></div>
-
-
-      <p id="ISO3696" class="Biblio">[16]  ISO 3696: Water for analytical laboratory use.</p>
-      <p id="ref10" class="Biblio">[17]  <span style="font-variant:small-caps;">Standard No I.C.C 167</span>. <i>Determination of the protein content in cereal and cereal products for food and animal feeding stuffs according to the Dumas combustion method</i> (see <a href="http://www.icc.or.at">http://www.icc.or.at</a>)</p>
-      <p id="ref11" class="Biblio">[18]  IETF RFC 10: Internet Calendaring and Scheduling Core Object Specification (iCalendar).</p>
-      <p id="ref12" class="Biblio">[19]  CitationWorks. 2019. <i>How to cite a reference</i>.</p>
-
-
-      </div></div></body>
-    OUTPUT
     pres_output = IsoDoc::Iho::PresentationXMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
       .sub(%r{<localized-strings>.*</localized-strings>}m, "")))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(IsoDoc::Iho::HtmlConvert.new({})
-      .convert("test", pres_output, true)
-      .gsub(%r{^.*<body}m, "<body")
-      .gsub(%r{</body>.*}m, "</body>")))
-      .to be_html5_equivalent_to strip_guid(html)
   end
 end

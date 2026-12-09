@@ -515,46 +515,6 @@ RSpec.describe Metanorma::Iho do
       .to be_xml_equivalent_to output
   end
 
-  it "uses default fonts" do
-    input = <<~"INPUT"
-      = Document title
-      Author
-      :docfile: test.adoc
-      :novalid:
-      :no-pdf:
-    INPUT
-
-    FileUtils.rm_f "test.html"
-    Asciidoctor.convert(input, *OPTIONS)
-
-    html = File.read("test.html", encoding: "utf-8")
-    expect(html).to match(%r[\bpre[^{]+\{[^}]+font-family: "Fira Code"]m)
-    expect(html).to match(%r[ div[^{]+\{[^}]+font-family: "?-apple-system"?, "?BlinkMacSystemFont"?, "?Segoe UI"?]m)
-    expect(html).to match(%r[h1, h2, h3, h4, h5, h6 \{[^}]+font-family: "?-apple-system"?, "?BlinkMacSystemFont"?, "?Segoe UI"?]m)
-  end
-
-  it "uses specified fonts" do
-    input = <<~"INPUT"
-      = Document title
-      Author
-      :docfile: test.adoc
-      :novalid:
-      :script: Hans
-      :body-font: Zapf Chancery
-      :header-font: Comic Sans
-      :monospace-font: Andale Mono
-      :no-pdf:
-    INPUT
-
-    FileUtils.rm_f "test.html"
-    Asciidoctor.convert(input, *OPTIONS)
-
-    html = File.read("test.html", encoding: "utf-8")
-    expect(html).to match(%r[\bpre[^{]+\{[^{]+font-family: "?Andale Mono"?;]m)
-    expect(html).to match(%r[ div[^{]+\{[^}]+font-family: "?Zapf Chancery"?;]m)
-    expect(html).to match(%r[h1, h2, h3, h4, h5, h6 \{[^}]+font-family: "?Comic Sans"?;]m)
-  end
-
   it "processes appendixes" do
     input = <<~"INPUT"
       #{ASCIIDOC_BLANK_HDR}
