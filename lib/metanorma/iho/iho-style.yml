@@ -2,6 +2,10 @@
 # Iso690 engine). Identifier-led standards: the identifier and edition
 # lead, the title follows, and the publisher closes with its uri.
 name: "ISO 690 (metanorma-iho flavour)"
+# A standard keeps this style's identifier-led report form; the
+# designation-led standard kind is the plain ISO 690:2021 packs'
+types:
+  standard: report
 scheme:
   system: name-date
   nameForm:
