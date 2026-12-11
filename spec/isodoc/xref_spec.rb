@@ -1429,166 +1429,22 @@ RSpec.describe IsoDoc do
     INPUT
 
     output = <<~OUTPUT
-        <foreword id="_" displayorder="2">
-           <title id="_">Foreword</title>
-           <fmt-title id="_" depth="1">
-              <semx element="title" source="_">Foreword</semx>
-           </fmt-title>
-           <p>
-              <xref target="N1" id="_"/>
-              <semx element="xref" source="_">
-                 <fmt-xref target="N1">
-                    <span class="fmt-xref-container">
-                       <semx element="introduction" source="intro">Introduction</semx>
-                    </span>
-                    <span class="fmt-comma">,</span>
-                    <span class="fmt-element-name">Example</span>
-                 </fmt-xref>
-              </semx>
-              <xref target="N2" id="_"/>
-              <semx element="xref" source="_">
-                 <fmt-xref target="N2">
-                    <span class="fmt-xref-container">
-                       <semx element="clause" source="xyz">Preparatory</semx>
-                    </span>
-                    <span class="fmt-comma">,</span>
-                    <span class="fmt-element-name">Example</span>
-                    <semx element="autonum" source="N2">(??)</semx>
-                 </fmt-xref>
-              </semx>
-              <xref target="N" id="_"/>
-              <semx element="xref" source="_">
-                 <fmt-xref target="N">
-                    <span class="fmt-xref-container">
-                       <span class="fmt-element-name">Section</span>
-                       <semx element="autonum" source="scope">1</semx>
-                    </span>
-                    <span class="fmt-comma">,</span>
-                    <span class="fmt-element-name">Example</span>
-                 </fmt-xref>
-              </semx>
-              <xref target="note1" id="_"/>
-              <semx element="xref" source="_">
-                 <fmt-xref target="note1">
-                    <span class="fmt-xref-container">
-                       <span class="fmt-element-name">Clause</span>
-                       <semx element="autonum" source="widgets">3</semx>
-                       <span class="fmt-autonum-delim">.</span>
-                       <semx element="autonum" source="widgets1">1</semx>
-                    </span>
-                    <span class="fmt-comma">,</span>
-                    <span class="fmt-element-name">Example</span>
-                    <semx element="autonum" source="note1">1</semx>
-                 </fmt-xref>
-              </semx>
-              <xref target="note2" id="_"/>
-              <semx element="xref" source="_">
-                 <fmt-xref target="note2">
-                    <span class="fmt-xref-container">
-                       <span class="fmt-element-name">Clause</span>
-                       <semx element="autonum" source="widgets">3</semx>
-                       <span class="fmt-autonum-delim">.</span>
-                       <semx element="autonum" source="widgets1">1</semx>
-                    </span>
-                    <span class="fmt-comma">,</span>
-                    <span class="fmt-element-name">Example</span>
-                    <semx element="autonum" source="note2">(??)</semx>
-                 </fmt-xref>
-              </semx>
-              <xref target="AN" id="_"/>
-              <semx element="xref" source="_">
-                 <fmt-xref target="AN">
-                    <span class="fmt-xref-container">
-                       <span class="fmt-element-name">Appendix</span>
-                       <semx element="autonum" source="annex1">1</semx>
-                       <span class="fmt-autonum-delim">.</span>
-                       <semx element="autonum" source="annex1a">1</semx>
-                    </span>
-                    <span class="fmt-comma">,</span>
-                    <span class="fmt-element-name">Example</span>
-                 </fmt-xref>
-              </semx>
-              <xref target="Anote1" id="_"/>
-              <semx element="xref" source="_">
-                 <fmt-xref target="Anote1">
-                    <span class="fmt-xref-container">
-                       <span class="fmt-element-name">Appendix</span>
-                       <semx element="autonum" source="annex1">1</semx>
-                       <span class="fmt-autonum-delim">.</span>
-                       <semx element="autonum" source="annex1b">2</semx>
-                    </span>
-                    <span class="fmt-comma">,</span>
-                    <span class="fmt-element-name">Example</span>
-                    <semx element="autonum" source="Anote1">(??)</semx>
-                 </fmt-xref>
-              </semx>
-              <xref target="Anote2" id="_"/>
-              <semx element="xref" source="_">
-                 <fmt-xref target="Anote2">
-                    <span class="fmt-xref-container">
-                       <span class="fmt-element-name">Appendix</span>
-                       <semx element="autonum" source="annex1">1</semx>
-                       <span class="fmt-autonum-delim">.</span>
-                       <semx element="autonum" source="annex1b">2</semx>
-                    </span>
-                    <span class="fmt-comma">,</span>
-                    <span class="fmt-element-name">Example</span>
-                    <semx element="autonum" source="Anote2">1</semx>
-                 </fmt-xref>
-              </semx>
-              <xref target="AAN" id="_"/>
-              <semx element="xref" source="_">
-                 <fmt-xref target="AAN">
-                    <span class="fmt-xref-container">
-                       <span class="fmt-element-name">Annex</span>
-                       <semx element="autonum" source="annex11">A</semx>
-                       <span class="fmt-autonum-delim">.</span>
-                       <semx element="autonum" source="annex11a">1</semx>
-                    </span>
-                    <span class="fmt-comma">,</span>
-                    <span class="fmt-element-name">Example</span>
-                 </fmt-xref>
-              </semx>
-              <xref target="AAnote1" id="_"/>
-              <semx element="xref" source="_">
-                 <fmt-xref target="AAnote1">
-                    <span class="fmt-xref-container">
-                       <span class="fmt-element-name">Annex</span>
-                       <semx element="autonum" source="annex11">A</semx>
-                       <span class="fmt-autonum-delim">.</span>
-                       <semx element="autonum" source="annex11b">2</semx>
-                    </span>
-                    <span class="fmt-comma">,</span>
-                    <span class="fmt-element-name">Example</span>
-                    <semx element="autonum" source="AAnote1">(??)</semx>
-                 </fmt-xref>
-              </semx>
-              <xref target="AAnote2" id="_"/>
-              <semx element="xref" source="_">
-                 <fmt-xref target="AAnote2">
-                    <span class="fmt-xref-container">
-                       <span class="fmt-element-name">Annex</span>
-                       <semx element="autonum" source="annex11">A</semx>
-                       <span class="fmt-autonum-delim">.</span>
-                       <semx element="autonum" source="annex11b">2</semx>
-                    </span>
-                    <span class="fmt-comma">,</span>
-                    <span class="fmt-element-name">Example</span>
-                    <semx element="autonum" source="AAnote2">1</semx>
-                 </fmt-xref>
-              </semx>
-              <xref target="Anote3" id="_"/>
-              <semx element="xref" source="_">
-                 <fmt-xref target="Anote3">
-                    <span class="fmt-xref-container">
-                       <semx element="references" source="biblio">Bibliographical Section</semx>
-                    </span>
-                    <span class="fmt-comma">,</span>
-                    <span class="fmt-element-name">Example</span>
-                 </fmt-xref>
-              </semx>
-           </p>
-        </foreword>
+      <foreword id="_" displayorder="2"><title id="_">Foreword</title><fmt-title depth="1" id="_"><semx element="title" source="_">Foreword</semx></fmt-title>
+                <p>
+                <xref target="N1" id="_"/><semx element="xref" source="_"><fmt-xref target="N1"><span class="fmt-xref-container"><semx element="introduction" source="intro">Introduction</semx></span><span class="fmt-comma">,</span> <span class="fmt-element-name">Example</span></fmt-xref></semx>
+                <xref target="N2" id="_"/><semx element="xref" source="_"><fmt-xref target="N2"><span class="fmt-xref-container"><semx element="clause" source="xyz">Preparatory</semx></span><span class="fmt-comma">,</span> <span class="fmt-element-name">Example</span> <semx element="autonum" source="N2">(??)</semx></fmt-xref></semx>
+                <xref target="N" id="_"/><semx element="xref" source="_"><fmt-xref target="N"><span class="fmt-xref-container"><span class="fmt-element-name">Section</span> <semx element="autonum" source="scope">1</semx></span><span class="fmt-comma">,</span> <span class="fmt-element-name">Example</span></fmt-xref></semx>
+                <xref target="note1" id="_"/><semx element="xref" source="_"><fmt-xref target="note1"><span class="fmt-xref-container"><span class="fmt-element-name">Clause</span> <semx element="autonum" source="widgets">3</semx><span class="fmt-autonum-delim">.</span><semx element="autonum" source="widgets1">1</semx></span><span class="fmt-comma">,</span> <span class="fmt-element-name">Example</span> <semx element="autonum" source="note1">1</semx></fmt-xref></semx>
+                <xref target="note2" id="_"/><semx element="xref" source="_"><fmt-xref target="note2"><span class="fmt-xref-container"><span class="fmt-element-name">Clause</span> <semx element="autonum" source="widgets">3</semx><span class="fmt-autonum-delim">.</span><semx element="autonum" source="widgets1">1</semx></span><span class="fmt-comma">,</span> <span class="fmt-element-name">Example</span> <semx element="autonum" source="note2">(??)</semx></fmt-xref></semx>
+                <xref target="AN" id="_"/><semx element="xref" source="_"><fmt-xref target="AN"><span class="fmt-xref-container"><span class="fmt-element-name">Appendix</span> <semx element="autonum" source="annex1">1</semx><span class="fmt-autonum-delim">.</span><semx element="autonum" source="annex1a">1</semx></span><span class="fmt-comma">,</span> <span class="fmt-element-name">Example</span></fmt-xref></semx>
+                <xref target="Anote1" id="_"/><semx element="xref" source="_"><fmt-xref target="Anote1"><span class="fmt-xref-container"><span class="fmt-element-name">Appendix</span> <semx element="autonum" source="annex1">1</semx><span class="fmt-autonum-delim">.</span><semx element="autonum" source="annex1b">2</semx></span><span class="fmt-comma">,</span> <span class="fmt-element-name">Example</span> <semx element="autonum" source="Anote1">(??)</semx></fmt-xref></semx>
+                <xref target="Anote2" id="_"/><semx element="xref" source="_"><fmt-xref target="Anote2"><span class="fmt-xref-container"><span class="fmt-element-name">Appendix</span> <semx element="autonum" source="annex1">1</semx><span class="fmt-autonum-delim">.</span><semx element="autonum" source="annex1b">2</semx></span><span class="fmt-comma">,</span> <span class="fmt-element-name">Example</span> <semx element="autonum" source="Anote2">1</semx></fmt-xref></semx>
+                <xref target="AAN" id="_"/><semx element="xref" source="_"><fmt-xref target="AAN"><span class="fmt-xref-container"><span class="fmt-element-name">Annex</span> <semx element="autonum" source="annex11">A</semx><span class="fmt-autonum-delim">.</span><semx element="autonum" source="annex11a">1</semx></span><span class="fmt-comma">,</span> <span class="fmt-element-name">Example</span></fmt-xref></semx>
+                <xref target="AAnote1" id="_"/><semx element="xref" source="_"><fmt-xref target="AAnote1"><span class="fmt-xref-container"><span class="fmt-element-name">Annex</span> <semx element="autonum" source="annex11">A</semx><span class="fmt-autonum-delim">.</span><semx element="autonum" source="annex11b">2</semx></span><span class="fmt-comma">,</span> <span class="fmt-element-name">Example</span> <semx element="autonum" source="AAnote1">(??)</semx></fmt-xref></semx>
+                <xref target="AAnote2" id="_"/><semx element="xref" source="_"><fmt-xref target="AAnote2"><span class="fmt-xref-container"><span class="fmt-element-name">Annex</span> <semx element="autonum" source="annex11">A</semx><span class="fmt-autonum-delim">.</span><semx element="autonum" source="annex11b">2</semx></span><span class="fmt-comma">,</span> <span class="fmt-element-name">Example</span> <semx element="autonum" source="AAnote2">1</semx></fmt-xref></semx>
+                <xref target="Anote3" id="_"/><semx element="xref" source="_"><fmt-xref target="Anote3"><span class="fmt-xref-container"><semx element="references" source="biblio">Bibliographical Section</semx></span><span class="fmt-comma">,</span> <span class="fmt-element-name">Example</span></fmt-xref></semx>
+                </p>
+                </foreword>
     OUTPUT
     expect(strip_guid(Nokogiri.XML(IsoDoc::Iho::PresentationXMLConvert
       .new(presxml_options)
