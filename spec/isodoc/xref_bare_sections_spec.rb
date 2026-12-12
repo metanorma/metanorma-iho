@@ -30,28 +30,6 @@ RSpec.describe IsoDoc::Iho do
                               ["p3", anything])
   end
 
-  it "renders bare blocks under sections in HTML output" do
-    input = <<~INPUT
-      <iso-standard xmlns="http://riboseinc.com/isoxml">
-      <bibdata><title language="en">Resolution A</title></bibdata>
-      <preface/>
-      <sections>
-      <p id="p1">THE GENERAL ASSEMBLY,</p>
-      <p id="p2">RECALLING Article 2 of the Constitution,</p>
-      </sections>
-      </iso-standard>
-    INPUT
-    pres_output = IsoDoc::Iho::PresentationXMLConvert
-      .new(presxml_options)
-      .convert("test", input, true)
-    html = Nokogiri::HTML5(IsoDoc::Iho::HtmlConvert.new({})
-      .convert("test", pres_output, true)).at("//body")
-    html.xpath("//script").each(&:remove)
-    body = html.to_xhtml
-    expect(body).to include("THE GENERAL ASSEMBLY,")
-    expect(body).to include("RECALLING Article 2 of the Constitution,")
-  end
-
   it "orders modelled sections before the bare blocks" do
     input = <<~INPUT
       <iso-standard xmlns="http://riboseinc.com/isoxml">

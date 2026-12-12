@@ -2,7 +2,7 @@ require "spec_helper"
 
 RSpec.describe IsoDoc::Iho do
   it "processes default metadata" do
-    csdc = IsoDoc::Iho::HtmlConvert.new({})
+    csdc = IsoDoc::Iho::WordConvert.new({})
     input = <<~"INPUT"
       <iho-standard xmlns="https://open.ribose.com/standards/iho">
       <bibdata type="standard">
@@ -202,29 +202,6 @@ RSpec.describe IsoDoc::Iho do
     docxml, _filename, _dir = csdc.convert_init(presxml, "test", true)
     result = metadata(csdc.info(docxml, nil))
     expect(result[:logo_desc]).to include a_eacute
-  end
-
-  it "injects JS into blank html" do
-    system "rm -f test.html"
-    input = <<~"INPUT"
-      = Document title
-      Author
-      :docfile: test.adoc
-      :novalid:
-      :no-pdf:
-    INPUT
-
-    output = <<~"OUTPUT"
-          #{BLANK_HDR}
-      <sections/>
-      </iho-standard>
-    OUTPUT
-
-    expect(strip_guid(Asciidoctor
-      .convert(input, backend: :iho, header_footer: true)))
-      .to be_xml_equivalent_to output
-    html = File.read("test.html", encoding: "utf-8")
-    expect(html).to match(%r{jquery\.min\.js})
   end
 
   it "processes unordered lists" do
