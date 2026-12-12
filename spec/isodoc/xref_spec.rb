@@ -1597,7 +1597,7 @@ RSpec.describe IsoDoc do
       .to be_xml_equivalent_to output
 
     output = <<~OUTPUT
-       <clause id="widgets1">
+       <clause id="widgets1" inline-header="true">
           <fmt-title id="_" depth="2">
              <span class="fmt-caption-label">
                 <semx element="autonum" source="widgets">3</semx>
@@ -1972,7 +1972,7 @@ RSpec.describe IsoDoc do
           </clause>
           <terms id="terms"/>
           <clause id="widgets"><title>Widgets</title>
-          <clause id="widgets1" inline-header="true">
+          <clause id="widgets1">
               <table id="note1">
           <name>Repeatability and reproducibility of husked rice yield</name>
           <tbody>
