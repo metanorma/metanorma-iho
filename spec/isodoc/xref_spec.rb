@@ -1972,7 +1972,7 @@ RSpec.describe IsoDoc do
           </clause>
           <terms id="terms"/>
           <clause id="widgets"><title>Widgets</title>
-          <clause id="widgets1">
+          <clause id="widgets1" inline-header="true">
               <table id="note1">
           <name>Repeatability and reproducibility of husked rice yield</name>
           <tbody>

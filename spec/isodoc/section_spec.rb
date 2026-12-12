@@ -1174,7 +1174,7 @@ RSpec.describe IsoDoc::Iho do
                 </span>
                 <semx element="title" source="_">Annex</semx>
              </variant-title>
-             <clause id="A10a">
+             <clause id="A10a" inline-header="true">
                 <fmt-title depth="2" id="_">
                    <span class="fmt-caption-label">
                       <semx element="autonum" source="A10">J</semx>
@@ -1525,7 +1525,7 @@ RSpec.describe IsoDoc::Iho do
                 </span>
                 <semx element="title" source="_">Annex</semx>
              </variant-title>
-             <clause id="B10a">
+             <clause id="B10a" inline-header="true">
                 <fmt-title depth="2" id="_">
                    <span class="fmt-caption-label">
                       <semx element="autonum" source="B10">10</semx>
