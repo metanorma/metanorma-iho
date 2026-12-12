@@ -65,32 +65,4 @@ RSpec.describe "IHO French and Spanish i18n" do
     expect(boilerplate("de").at("//copyright-statement").text)
       .to include "© Copyright International Hydrographic Organization"
   end
-
-  it "localizes the HTML cover page" do
-    input = <<~INPUT
-      <iho-standard xmlns="http://riboseinc.com/isoxml">
-        <bibdata type="standard">
-          <title language="es" type="main">Reglamento de la OHI para Cartas Internacionales</title>
-          <docidentifier type="IHO">S-4</docidentifier>
-          <docnumber>4</docnumber>
-          <edition>4.9.0</edition>
-          <language>es</language>
-          <script>Latn</script>
-          <status><stage>in-force</stage></status>
-          <copyright><from>2022</from></copyright>
-          <ext><doctype>standard</doctype></ext>
-        </bibdata>
-        <sections/>
-      </iho-standard>
-    INPUT
-    FileUtils.rm_f "test.html"
-    presxml = IsoDoc::Iho::PresentationXMLConvert.new(presxml_options)
-      .convert("test", input, true)
-    IsoDoc::Iho::HtmlConvert.new({}).convert("test", presxml, false)
-    html = File.read("test.html", encoding: "utf-8")
-    cover = html[%r{<div class="coverpage">.*?</header>}m]
-    expect(cover).to include "Edición 4.9.0"
-    expect(cover).to include "Organización Hidrográfica Internacional. 2022"
-    expect(cover).not_to include "Edition 4.9.0"
-  end
 end

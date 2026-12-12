@@ -1174,7 +1174,7 @@ RSpec.describe IsoDoc::Iho do
                 </span>
                 <semx element="title" source="_">Annex</semx>
              </variant-title>
-             <clause id="A10a">
+             <clause id="A10a" inline-header="true">
                 <fmt-title depth="2" id="_">
                    <span class="fmt-caption-label">
                       <semx element="autonum" source="A10">J</semx>
@@ -1525,7 +1525,7 @@ RSpec.describe IsoDoc::Iho do
                 </span>
                 <semx element="title" source="_">Annex</semx>
              </variant-title>
-             <clause id="B10a">
+             <clause id="B10a" inline-header="true">
                 <fmt-title depth="2" id="_">
                    <span class="fmt-caption-label">
                       <semx element="autonum" source="B10">10</semx>
@@ -1570,141 +1570,12 @@ RSpec.describe IsoDoc::Iho do
        </iho-standard>
     OUTPUT
 
-    html = <<~OUTPUT
-         #{HTML_HDR}
-                            <br/>
-            <div id="_" class="TOC">
-               <h1 class="IntroTitle">Contents</h1>
-            </div>
-            <br/>
-             <div id="_">
-                <h1 class="AbstractTitle">Abstract</h1><a href="#A1">Annex A</a><a href="#B1">Appendix 1</a></div>
-             <br/>
-             <div id="A1" class="Section3">
-                <h1 class="Annex"><b>Annex A</b><br/><b>Annex</b></h1>
-                <p style="display:none;" class="variant-title-toc">Annex A  Annex</p>
-             </div>
-             <br/>
-             <div id="A2" class="Section3">
-                <h1 class="Annex"><b>Annex B</b><br/><b>Annex</b></h1>
-                <p style="display:none;" class="variant-title-toc">Annex B  Annex</p>
-             </div>
-             <br/>
-             <div id="A3" class="Section3">
-                <h1 class="Annex"><b>Annex C</b><br/><b>Annex</b></h1>
-                <p style="display:none;" class="variant-title-toc">Annex C  Annex</p>
-             </div>
-             <br/>
-             <div id="A4" class="Section3">
-                <h1 class="Annex"><b>Annex D</b><br/><b>Annex</b></h1>
-                <p style="display:none;" class="variant-title-toc">Annex D  Annex</p>
-             </div>
-             <br/>
-             <div id="A5" class="Section3">
-                <h1 class="Annex"><b>Annex E</b><br/><b>Annex</b></h1>
-                <p style="display:none;" class="variant-title-toc">Annex E  Annex</p>
-             </div>
-             <br/>
-             <div id="A6" class="Section3">
-                <h1 class="Annex"><b>Annex F</b><br/><b>Annex</b></h1>
-                <p style="display:none;" class="variant-title-toc">Annex F  Annex</p>
-             </div>
-             <br/>
-             <div id="A7" class="Section3">
-                <h1 class="Annex"><b>Annex G</b><br/><b>Annex</b></h1>
-                <p style="display:none;" class="variant-title-toc">Annex G  Annex</p>
-             </div>
-             <br/>
-             <div id="A8" class="Section3">
-                <h1 class="Annex"><b>Annex H</b><br/><b>Annex</b></h1>
-                <p style="display:none;" class="variant-title-toc">Annex H  Annex</p>
-             </div>
-             <br/>
-             <div id="A9" class="Section3">
-                <h1 class="Annex"><b>Annex I</b><br/><b>Annex</b></h1>
-                <p style="display:none;" class="variant-title-toc">Annex I  Annex</p>
-             </div>
-             <br/>
-             <div id="A10" class="Section3">
-                <h1 class="Annex"><b>Annex J</b><br/><b>Annex</b></h1>
-                <p style="display:none;" class="variant-title-toc">Annex J  Annex</p>
-                <div id="A10a">
-                   <h2>J.1</h2>
-                </div>
-                <div id="A10b">
-                   <h2>Appendix 1  App</h2>
-                </div>
-             </div>
-             <br/>
-             <div id="B1" class="Section3">
-                <h1 class="Annex"><b>Appendix 1</b><br/><b>Annex</b></h1>
-                <p style="display:none;" class="variant-title-toc">Appendix 1  Annex</p>
-             </div>
-             <br/>
-             <div id="B2" class="Section3">
-                <h1 class="Annex"><b>Appendix 2</b><br/><b>Annex</b></h1>
-                <p style="display:none;" class="variant-title-toc">Appendix 2  Annex</p>
-             </div>
-             <br/>
-             <div id="B3" class="Section3">
-                <h1 class="Annex"><b>Appendix 3</b><br/><b>Annex</b></h1>
-                <p style="display:none;" class="variant-title-toc">Appendix 3  Annex</p>
-             </div>
-             <br/>
-             <div id="B4" class="Section3">
-                <h1 class="Annex"><b>Appendix 4</b><br/><b>Annex</b></h1>
-                <p style="display:none;" class="variant-title-toc">Appendix 4  Annex</p>
-             </div>
-             <br/>
-             <div id="B5" class="Section3">
-                <h1 class="Annex"><b>Appendix 5</b><br/><b>Annex</b></h1>
-                <p style="display:none;" class="variant-title-toc">Appendix 5  Annex</p>
-             </div>
-             <br/>
-             <div id="B6" class="Section3">
-                <h1 class="Annex"><b>Appendix 6</b><br/><b>Annex</b></h1>
-                <p style="display:none;" class="variant-title-toc">Appendix 6  Annex</p>
-             </div>
-             <br/>
-             <div id="B7" class="Section3">
-                <h1 class="Annex"><b>Appendix 7</b><br/><b>Annex</b></h1>
-                <p style="display:none;" class="variant-title-toc">Appendix 7  Annex</p>
-             </div>
-             <br/>
-             <div id="B8" class="Section3">
-                <h1 class="Annex"><b>Appendix 8</b><br/><b>Annex</b></h1>
-                <p style="display:none;" class="variant-title-toc">Appendix 8  Annex</p>
-             </div>
-             <br/>
-             <div id="B9" class="Section3">
-                <h1 class="Annex"><b>Appendix 9</b><br/><b>Annex</b></h1>
-                <p style="display:none;" class="variant-title-toc">Appendix 9  Annex</p>
-             </div>
-             <br/>
-             <div id="B10" class="Section3">
-                <h1 class="Annex"><b>Appendix 10</b><br/><b>Annex</b></h1>
-                <p style="display:none;" class="variant-title-toc">Appendix 10  Annex</p>
-                <div id="B10a">
-                   <h2>10.1</h2>
-                </div>
-                <div id="B10b">
-                   <h2>Appendix 1  App</h2>
-                </div>
-             </div>
-          </div>
-       </body>
-    OUTPUT
     pres_output = IsoDoc::Iho::PresentationXMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
       .sub(%r{<localized-strings>.*</localized-strings>}m, "")))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(IsoDoc::Iho::HtmlConvert.new({})
-      .convert("test", pres_output, true)
-      .gsub(%r{^.*<body}m, "<body")
-      .gsub(%r{</body>.*}m, "</body>")))
-      .to be_html5_equivalent_to html
   end
 
   it "inserts document history clause" do

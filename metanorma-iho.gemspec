@@ -29,7 +29,7 @@ Gem::Specification.new do |spec|
 
   spec.add_dependency "pubid", "~> 2.0", ">= 2.0.30"
   spec.add_runtime_dependency "relaton", ">= 3.1.35"
-  spec.add_dependency "metanorma-generic", "~> 3.5.1"
+  spec.add_dependency "metanorma", "~> 3.0.1"
 
   spec.add_development_dependency "debug"
   spec.add_development_dependency "guard", "~> 2.14"

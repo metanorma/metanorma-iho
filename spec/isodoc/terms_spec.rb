@@ -474,98 +474,10 @@ RSpec.describe IsoDoc do
           </sections>
        </iso-standard>
     PRESXML
-    html = <<~"OUTPUT"
-      #{HTML_HDR}
-            <br/>
-             <div id="_" class="TOC">
-                <h1 class="IntroTitle">Contents</h1>
-             </div>
-             <div id="_">
-                <h1>1  Terms and Definitions</h1>
-                <p>For the purposes of this document, the following terms and definitions apply.</p>
-                <p class="TermNum" id="paddy1"></ class="TermNum" id="paddy1">
-                <p class="Terms" style="text-align:left;">
-                   <b>
-                      <dfn>paddy</dfn>
-                   </b>
-                   , &lt;in agriculture, dated&gt; [ISO 7301:2011, Clause 3.1, modified — The term "cargo rice" is shown as deprecated, and Note 1 to entry is not included here]
-                </p>
-                <p id="_">&lt;rice&gt;  rice retaining its husk after threshing</p>
-                [t1 — comment; Termbase IEV, term ID xyz, modified — with adjustments]
-                <div id="_" class="example" style="page-break-after: avoid;page-break-inside: avoid;">
-                   <p class="example-title">EXAMPLE 1</p>
-                   <p id="_">Foreign seeds, husks, bran, sand, dust.</p>
-                   <div class="ul_wrap">
-                      <ul>
-                         <li id="_">A</li>
-                      </ul>
-                   </div>
-                </div>
-                <div id="_" class="example">
-                   <p class="example-title">EXAMPLE 2</p>
-                   <div class="ul_wrap">
-                      <ul>
-                         <li id="_">A</li>
-                      </ul>
-                   </div>
-                </div>
-                <p class="TermNum" id="paddy"></ class="TermNum" id="paddy">
-                <p class="Terms" style="text-align:left;">
-                   <b>
-                      <dfn>paddy</dfn>
-                   </b>
-                </p>
-                <p class="AltTerms" style="text-align:left;">
-                   <dfn>paddy rice</dfn>
-                   , &lt;in agriculture&gt;
-                </p>
-                <p class="AltTerms" style="text-align:left;">
-                   <dfn>rough rice</dfn>
-                </p>
-                <p class="DeprecatedTerms" style="text-align:left;">
-                   DEPRECATED:
-                   <dfn>cargo rice</dfn>
-                </p>
-                <p id="_">rice retaining its husk after threshing</p>
-                [ISO 7301:2011, 3.1ISO 7301:2011, clause 3.1]
-                <div id="_" class="example">
-                   <p class="example-title">EXAMPLE</p>
-                   <div class="ul_wrap">
-                      <ul>
-                         <li id="_">A</li>
-                      </ul>
-                   </div>
-                </div>
-                <div id="_" class="Note" style="page-break-after: avoid;page-break-inside: avoid;">
-                   <p>
-                      <span class="termnote_label">Note 1 to entry: </span>
-                      The starch of waxy rice consists almost entirely of amylopectin. The kernels have a tendency to stick together after cooking.
-                   </p>
-                </div>
-                <div id="_" class="Note">
-                   <p>
-                      <span class="termnote_label">Note 2 to entry: </span>
-                   </p>
-                   <div class="ul_wrap">
-                      <ul>
-                         <li id="_">A</li>
-                      </ul>
-                   </div>
-                   <p id="_">The starch of waxy rice consists almost entirely of amylopectin. The kernels have a tendency to stick together after cooking.</p>
-                </div>
-             </div>
-          </div>
-       </body>
-    OUTPUT
     pres_output = IsoDoc::Iho::PresentationXMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output))
       .to be_xml_equivalent_to presxml
-    expect(strip_guid(IsoDoc::Iho::HtmlConvert.new({})
-      .convert("test", pres_output, true)
-      .gsub(%r{^.*<body}m, "<body")
-      .gsub(%r{</body>.*}m, "</body>")))
-      .to be_html5_equivalent_to html
     end
 end

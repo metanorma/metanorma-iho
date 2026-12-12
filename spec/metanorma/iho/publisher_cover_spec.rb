@@ -77,7 +77,7 @@ RSpec.describe "publisher cover identity" do
     it "drives the org_name / org_abbrev labels from bibdata" do
       pres = IsoDoc::Iho::PresentationXMLConvert.new({})
         .convert("test", xml, true)
-      conv = IsoDoc::Iho::HtmlConvert.new({})
+      conv = IsoDoc::Iho::WordConvert.new({})
       conv.convert("test", pres, true)
       meta = conv.instance_variable_get(:@meta)
 
@@ -89,7 +89,7 @@ RSpec.describe "publisher cover identity" do
       xml2 = xml.sub(%r{<contributor>.*?</contributor>}m, "")
       pres2 = IsoDoc::Iho::PresentationXMLConvert.new({})
         .convert("test", xml2, true)
-      conv = IsoDoc::Iho::HtmlConvert.new({})
+      conv = IsoDoc::Iho::WordConvert.new({})
       conv.convert("test", pres2, true)
       meta = conv.instance_variable_get(:@meta)
 
