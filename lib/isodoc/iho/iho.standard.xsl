@@ -8980,9 +8980,17 @@
 	<!-- ===================== -->
 
 	<xsl:attribute-set name="appendix-style">
+		<xsl:attribute name="role">Sect</xsl:attribute>
 	</xsl:attribute-set>
 
 	<xsl:template name="refine_appendix-style">
+
+	</xsl:template>
+
+	<xsl:attribute-set name="appendix-title-style">
+	</xsl:attribute-set>
+
+	<xsl:template name="refine_appendix-title-style">
 	</xsl:template>
 
 	<xsl:attribute-set name="appendix-example-style">
@@ -8996,11 +9004,22 @@
 	<!-- ======================== -->
 	<xsl:template match="mn:appendix">
 		<xsl:call-template name="setNamedDestination"/>
-		<fo:block id="{@id}" xsl:use-attribute-sets="appendix-style">
+		<fo:block xsl:use-attribute-sets="appendix-style">
+
+			<xsl:call-template name="setId"/>
+
+			<xsl:call-template name="addTagElementT"/>
+
+			<xsl:call-template name="setBlockSpanAll"/>
+
 			<xsl:call-template name="refine_appendix-style"/>
-			<xsl:apply-templates select="mn:fmt-title"/>
+
+			<fo:block xsl:use-attribute-sets="appendix-title-style" role="SKIP">
+				<xsl:call-template name="refine_appendix-title-style"/>
+				<xsl:apply-templates select="mn:fmt-title"/>
+			</fo:block>
+			<xsl:apply-templates select="node()[not(self::mn:fmt-title)]"/>
 		</fo:block>
-		<xsl:apply-templates select="node()[not(self::mn:fmt-title)]"/>
 	</xsl:template>
 
 	<xsl:template match="mn:appendix/mn:fmt-title" priority="2">
