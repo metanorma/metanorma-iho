@@ -1,0 +1,87 @@
+# IHO collection-view and site presentation profile — static data only.
+#
+# Flavor-owned presentation hooks for collection views (leaf Section, Part,
+# complete Edition, Records of Updates) and site output. Titles, numbering,
+# anchors and links are derived from the collection model node and its
+# context by Metanorma::Iho::ViewPresenter; locale labels come from the
+# flavor's existing i18n tables (lib/isodoc/iho/i18n-<locale>.yaml).
+#
+# Contract:
+#   - Data only: every value is static data or a relative file reference;
+#     nothing here is executable.
+#   - No navigation, document-order, per-document path or anchor lists;
+#     view selection, routes and ordering come from the model views and
+#     layouts.
+#   - File references resolve relative to the gem root.
+
+schema_version: "1"
+id: iho
+
+outputs:
+  - site-spa
+  - site-static
+
+language: en
+locales:
+  - en
+  - fr
+  - es
+
+labels:
+  key: view_labels
+  kinds:
+    publication: publication
+    edition: edition
+    part: part
+    section: section
+    clause: clause
+    annex: annex
+    appendix: appendix
+    records_of_updates: records_of_updates
+    update-record: record_of_updates
+
+theme:
+  name: iho
+  profile: lib/metanorma/iho/themes/iho/theme.yaml
+  label_style: lib/metanorma/iho/label_style.lml
+
+profiles:
+  - name: site-web
+    kind: site
+    version: "1"
+    theme: iho
+  - name: print-pdf
+    kind: pdf
+    version: "1"
+    stylesheet: lib/isodoc/iho/iho.specification.xsl
+
+titles:
+  - kind: edition
+    template: "{label} {edition} — {title}"
+  - kind: part
+    template: "{label} {partnumber}: {title}"
+  - kind: section
+    template: "{label} {number} - {title}"
+  - kind: annex
+    template: "{label} {number} - {title}"
+  - kind: appendix
+    template: "{label} {number} - {title}"
+  - kind: update-record
+    template: "{label}: {target} ({edition_or_amendment})"
+
+numbering:
+  source: authored
+  metadata_keys:
+    - number
+    - anchor
+    - partnumber
+    - sequence
+  structural_fallback: false
+
+anchors:
+  metadata_key: anchor
+  shared_across_variants: true
+
+links:
+  locale_variant: true
+  fallback: first

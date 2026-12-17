@@ -8,3 +8,14 @@ org_name: International Hydrographic Organization
 org_abbrev: IHO
 published_on: Published
 all_rights_reserved: All rights reserved
+view_labels:
+  publication: Publication
+  edition: Edition
+  part: Part
+  section: Section
+  annex: Annex
+  appendix: Appendix
+  supplement: Supplement
+  clause: Clause
+  record_of_updates: Record of updates
+  records_of_updates: Records of updates

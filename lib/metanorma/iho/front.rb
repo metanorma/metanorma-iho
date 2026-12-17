@@ -162,27 +162,37 @@ module Metanorma
         super
       end
 
-      def title_main(node, xml)
+      def title_main(node, xml, lang = title_language(node))
         title = node.attr("title") or return
-        add_title_xml(xml, title, "en", "title-main")
+        add_title_xml(xml, title, lang, "title-main")
       end
 
       def title(node, xml)
+        lang = title_language(node)
         m = full_title_prep(node)
-        full_title(m, xml)
-        title_main(node, xml)
+        full_title(m, xml, lang)
+        title_main(node, xml, lang)
         %i(appendix annex part supplement).each do |w|
-          typed_title(m, xml, w)
+          typed_title(m, xml, w, lang)
         end
         title_fallback(node, xml)
-        title_nums(node, xml, @lang)
+        title_nums(node, xml, lang)
       end
 
-      def typed_title(metadata, xml, type)
+      # The document language scopes the title elements, so trilingual
+      # variants carry titles tagged with their own locale rather than a
+      # fixed English tag.
+      def title_language(node)
+        lang = node.attr("language").to_s
+        lang = @lang.to_s if lang.empty?
+        lang.empty? ? "en" : lang
+      end
+
+      def typed_title(metadata, xml, type, lang)
         metadata[type] or return
         title = full_title_part(metadata, type, TITLE_COMPONENTS[type][:id],
-                                TITLE_COMPONENTS[type][:info])
-        add_title_xml(xml, title, "en", "title-#{type}")
+                                TITLE_COMPONENTS[type][:info], lang)
+        add_title_xml(xml, title, lang, "title-#{type}")
       end
 
       TITLE_COMPONENTS = {
@@ -200,25 +210,36 @@ module Metanorma
           supplement: node.attr("supplement-id") }
       end
 
-      def full_title(metadata, xml)
+      def full_title(metadata, xml, lang)
         parts = TITLE_COMPONENTS.keys.each_with_object([]) do |p, acc|
           acc << full_title_part(metadata, p, TITLE_COMPONENTS[p][:id],
-                                 TITLE_COMPONENTS[p][:info])
+                                 TITLE_COMPONENTS[p][:info], lang)
         end
-        add_title_xml(xml, parts.compact.join(", "), "en", "main")
+        add_title_xml(xml, parts.compact.join(", "), lang, "main")
       end
 
       TITLE_ID_LABELS = { main: "", annex: "Annex", appendix: "Appendix",
                           part: "Part", supplement: "Supplement" }.freeze
 
-      def full_title_part(metadata, type, id, info)
+      def full_title_part(metadata, type, id, info, lang)
         metadata[type] or return nil
-        lbl = TITLE_ID_LABELS[type.to_sym]
-        metadata[id] and lbl += " #{metadata[id]}"
-        metadata[info] and lbl += " (Informative)"
-        %i(appendix supplement part).include?(type) and lbl += ":"
-        lbl == :main or lbl += " "
-        lbl + metadata[type]
+        lbl = title_part_prefix(metadata, type, id, info, lang)
+        lbl.empty? ? metadata[type] : "#{lbl} #{metadata[type]}"
+      end
+
+      def title_part_prefix(metadata, type, id, info, lang)
+        lbl = type == :main ? "" : title_label(type, lang)
+        lbl += " #{metadata[id]}" if metadata[id]
+        lbl += " (Informative)" if metadata[info]
+        lbl += ":" if %i[appendix supplement part].include?(type)
+        lbl
+      end
+
+      def title_label(type, lang)
+        label = Metanorma::Iho::LocaleLabels.view_labels(lang)[type.to_s]
+        return label unless label.nil? || label.empty?
+
+        TITLE_ID_LABELS[type.to_sym].to_s
       end
 
       def full_title_prep(node)
