@@ -17,12 +17,31 @@ module Metanorma
         # Theme.from_theme_dir path the harness's theme_override seam
         # uses (BaseRenderer#load_theme_override): IHO rendering reads
         # this gem's theme.yaml + assets/ + templates/ directly and
-        # never falls back to the engine's data/themes copies. An
-        # explicit `theme:` passed to Generator.generate still wins.
+        # never falls back to the engine's data/themes copies. A taste
+        # layered over IHO resolves its own theme home when its publisher
+        # matches the document (for example, iala). An explicit `theme:`
+        # passed to Generator.generate still wins.
         def resolve_theme
           return load_theme_override(@theme_override) if @theme_override
 
+          name = flavor_name
+          if name && name != :iho
+            begin
+              return Metanorma::Html::Theme.load(name)
+            rescue ArgumentError
+              # Flavor without a theme home: keep the IHO base theme.
+              nil
+            end
+          end
           Metanorma::Html::Theme.from_theme_dir(THEME_DIR)
+        end
+
+        def front_matter_assigns(doc)
+          super.merge(
+            "publisher_logos" => publisher_logo_spans(
+              slot: "cover", height: 48, span_class: "cover-logo"
+            ),
+          )
         end
 
         # IHO cover matter: document identity strapline, development
