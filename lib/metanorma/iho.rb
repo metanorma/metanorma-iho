@@ -7,7 +7,11 @@ module Metanorma
   module Iho
     autoload :Amendment, "metanorma/iho/amendment"
     autoload :CitationStyle, "metanorma/iho/citation_style"
+    autoload :LocaleLabels, "metanorma/iho/locale_labels"
     autoload :M3Stages, "metanorma/iho/m3_stages"
+    autoload :SiteProfile, "metanorma/iho/site_profile"
+    autoload :ViewPresentation, "metanorma/iho/view_presentation"
+    autoload :ViewPresenter, "metanorma/iho/view_presenter"
 
     class Configuration < Metanorma::Generic::Configuration
       def initialize(*args)

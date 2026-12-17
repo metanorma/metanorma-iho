@@ -1,0 +1,1166 @@
+# Excerpt of the generated IHO S-4 collection graph: the nodes and
+# relations below are copied unchanged from the S-4 model graph for the
+# leaf, part, edition, locale-variant and Records of Updates views.
+---
+schema_version: '1'
+metadata:
+  collection: s-4
+  date_created: 03-2026
+  docidentifier: IHO S-4 (all parts)
+  edition: 4.10.0
+  generator: scripts/s4-collection-graph build
+  locales:
+  - en
+  - fr
+  - es
+  name: IHO S-4 Regulations of the IHO for International (INT) Charts and Chart Specifications
+    of the IHO
+  organization: 'IHO: International Hydrographic Organization'
+  title: IHO S-4
+nodes:
+- id: s4-en
+  identity:
+    canonical: urn:ihO:std:ihO:S-4
+    content_hash: sha256:b274492fd995b0f90f3cad1347ea91aa97047664897701f17b8ebef871fc0395
+  kind: publication
+  metadata:
+    collection: s-4
+    collection_name: IHO S-4 Regulations of the IHO for International (INT) Charts
+      and Chart Specifications of the IHO
+    date_created: 03-2026
+    docidentifier: IHO S-4 (all parts)
+    edition: 4.10.0
+    organization: 'IHO: International Hydrographic Organization'
+    title: IHO S-4
+  source_bindings:
+  - adapter: manifest
+    locator: metanorma.collection
+    path: metanorma.yml
+    root: "."
+  - adapter: manifest
+    locator: bibdata
+    path: collection.yml
+    root: "."
+  title: Regulations of the IHO for International (INT) Charts and Chart Specifications
+    of the IHO
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: en
+    locale: en
+    script: Latn
+    stage: in-force
+- id: edition-4.10.0-en
+  identity:
+    canonical: urn:ihO:std:ihO:S-4:edition:4.10.0
+    content_hash: sha256:3424f3b04ba2a405952f8b0ad69c0a27ee6b3af63f8128d66dfd0bf834af2f6b
+  kind: edition
+  metadata:
+    collection_identifier: IHO S-4
+    committee: hssc
+    copyright_year: '2026'
+    date_created: 03-2026
+    docnumber: '4'
+    doctype: standard
+    document_title: Regulations of the IHO for International (INT) Charts and Chart
+      Specifications of the IHO
+    edition: 4.10.0
+    published_date: '2026-03-01'
+    series: S
+    status: in-force
+    workgroup: ncwg
+  source_bindings:
+  - adapter: directory-tree
+    locator: document
+    path: sources/front/en/document.adoc
+    root: "."
+  title: Regulations of the IHO for International (INT) Charts and Chart Specifications
+    of the IHO
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: en
+    locale: en
+    script: Latn
+    stage: in-force
+- id: part-a-en
+  identity:
+    canonical: urn:ihO:std:ihO:S-4:part:a
+    content_hash: sha256:30fa0f2570e93eeef033561b40ba4fc2325a772bb2672246891ee6f6784afdeb
+  kind: part
+  metadata:
+    collection_identifier: IHO S-4 Part A
+    committee: hssc
+    copyright_year: '2026'
+    docnumber: '4'
+    doctype: regulation
+    document_title: Regulations of the IHO for International (INT) Charts and Chart
+      Specifications of the IHO
+    edition: 4.10.0
+    part: a
+    partnumber: A
+    published_date: '2026-03-01'
+    series: S
+    status: in-force
+    title_part: Regulations of the IHO for International (INT) Charts
+    workgroup: ncwg
+  source_bindings:
+  - adapter: directory-tree
+    locator: document
+    path: sources/part-a/en/document.adoc
+    root: "."
+  title: Regulations of the IHO for International (INT) Charts
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: en
+    locale: en
+    script: Latn
+    stage: in-force
+- id: part-a-section-record-of-updates-en
+  identity:
+    canonical: urn:ihO:std:ihO:S-4:part:a:section:record-of-updates
+    content_hash: sha256:42c03aaedbe0f0608ab673678e4a1f72dd766a4b95c7b1afcecdd6cbd6229767
+  kind: section
+  metadata:
+    heading_level: 2
+    manifest_index: 1
+    part: a
+    role: record-of-updates
+  source_bindings:
+  - adapter: directory-tree
+    line: 23
+    locator: section
+    path: sources/part-a/en/sections/01-record-of-updates.adoc
+    root: "."
+  title: Record of updates
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: en
+    locale: en
+    script: Latn
+    stage: in-force
+- id: update-record-part-a-a-204-4-5-0-en
+  identity:
+    canonical: urn:ihO:std:ihO:S-4:part:a:update-record:a-204-4-5-0
+    content_hash: sha256:42c03aaedbe0f0608ab673678e4a1f72dd766a4b95c7b1afcecdd6cbd6229767
+  kind: update-record
+  metadata:
+    approved_by: t.b.a.
+    category: amendment
+    edition_or_amendment: 4.5.0
+    promulgated_by: 49/2014
+    remarks: Splitting allocation of numbers in Regions A and B, the addition of Note
+      3 on 5-digit INT numbers and other clarifications
+    sequence: 11
+    source_table: Record of updates
+    target_labels:
+    - A-204
+    targets:
+    - A-204
+  source_bindings:
+  - adapter: directory-tree
+    line: 43
+    locator: table-row:11
+    path: sources/part-a/en/sections/01-record-of-updates.adoc
+    root: "."
+  title: 'Record of updates: A-204 (4.5.0)'
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: en
+    locale: en
+    script: Latn
+    stage: in-force
+- id: part-a-section-100-en
+  identity:
+    canonical: urn:ihO:std:ihO:S-4:part:a:section:100
+    content_hash: sha256:5d0343d9fd7a1c2c165b491befeaee39baafd9e93aebc0b6b73eb418813c18a8
+  kind: section
+  metadata:
+    heading_level: 2
+    manifest_index: 3
+    number: '100'
+    part: a
+    role: section
+  source_bindings:
+  - adapter: directory-tree
+    line: 15
+    locator: section
+    path: sources/part-a/en/sections/100-general.adoc
+    root: "."
+  title: Section 100 - General
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: en
+    locale: en
+    script: Latn
+    stage: in-force
+- id: clause-A-101-en
+  identity:
+    aliases:
+    - A-101
+    canonical: urn:ihO:std:ihO:S-4:clause:A-101
+    content_hash: sha256:5d0343d9fd7a1c2c165b491befeaee39baafd9e93aebc0b6b73eb418813c18a8
+  kind: clause
+  metadata:
+    anchor: A-101
+    heading_level: 3
+    number: A-101
+    part: a
+    section: '100'
+    source_order: 1
+  source_bindings:
+  - adapter: directory-tree
+    line: 17
+    locator: anchor:A-101
+    path: sources/part-a/en/sections/100-general.adoc
+    root: "."
+  title: A-101 Purpose of International Charts
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: en
+    locale: en
+    script: Latn
+    stage: in-force
+- id: clause-A-102-en
+  identity:
+    aliases:
+    - A-102
+    canonical: urn:ihO:std:ihO:S-4:clause:A-102
+    content_hash: sha256:5d0343d9fd7a1c2c165b491befeaee39baafd9e93aebc0b6b73eb418813c18a8
+  kind: clause
+  metadata:
+    anchor: A-102
+    heading_level: 3
+    number: A-102
+    part: a
+    section: '100'
+    source_order: 3
+  source_bindings:
+  - adapter: directory-tree
+    line: 31
+    locator: anchor:A-102
+    path: sources/part-a/en/sections/100-general.adoc
+    root: "."
+  title: A-102 International Charting Principles
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: en
+    locale: en
+    script: Latn
+    stage: in-force
+- id: part-a-section-200-en
+  identity:
+    canonical: urn:ihO:std:ihO:S-4:part:a:section:200
+    content_hash: sha256:8e403491e38d5bdd9819fe03baa25b521d4b524dec260b7d6683a7204db9671a
+  kind: section
+  metadata:
+    heading_level: 2
+    manifest_index: 4
+    number: '200'
+    part: a
+    role: section
+  source_bindings:
+  - adapter: directory-tree
+    line: 15
+    locator: section
+    path: sources/part-a/en/sections/200-schemes-of-international-charts.adoc
+    root: "."
+  title: Section 200 - Schemes of International Charts
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: en
+    locale: en
+    script: Latn
+    stage: in-force
+- id: clause-A-204-en
+  identity:
+    aliases:
+    - A-204
+    canonical: urn:ihO:std:ihO:S-4:clause:A-204
+    content_hash: sha256:8e403491e38d5bdd9819fe03baa25b521d4b524dec260b7d6683a7204db9671a
+  kind: clause
+  metadata:
+    anchor: A-204
+    heading_level: 3
+    number: A-204
+    part: a
+    section: '200'
+    source_order: 12
+  source_bindings:
+  - adapter: directory-tree
+    line: 136
+    locator: anchor:A-204
+    path: sources/part-a/en/sections/200-schemes-of-international-charts.adoc
+    root: "."
+  title: A-204 Chart Numbering
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: en
+    locale: en
+    script: Latn
+    stage: in-force
+- id: part-c-en
+  identity:
+    canonical: urn:ihO:std:ihO:S-4:part:c
+    content_hash: sha256:37f3c1d871335f21bd50f98f12bf03f073925ed3f99fe18a445c8285a6210881
+  kind: part
+  metadata:
+    collection_identifier: IHO S-4 Part C
+    committee: hssc
+    copyright_year: '2026'
+    docnumber: '4'
+    doctype: specification
+    document_title: Regulations of the IHO for International (INT) Charts and Chart
+      Specifications of the IHO
+    edition: 4.10.0
+    part: c
+    partnumber: C
+    published_date: '2026-03-01'
+    series: S
+    status: in-force
+    title_part: Chart Specifications of the IHO for Small-Scale International (INT)
+      Charts
+    workgroup: ncwg
+  source_bindings:
+  - adapter: directory-tree
+    locator: document
+    path: sources/part-c/en/document.adoc
+    root: "."
+  title: Chart Specifications of the IHO for Small-Scale International (INT) Charts
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: en
+    locale: en
+    script: Latn
+    stage: in-force
+- id: part-c-section-appendix-a-en
+  identity:
+    canonical: urn:ihO:std:ihO:S-4:part:c:section:appendix-a
+    content_hash: sha256:e7410829d8649c423f6ee3932320a6372ed4d212317e656063359aa893f560da
+  kind: annex
+  metadata:
+    heading_level: 2
+    manifest_index: 6
+    number: A
+    part: c
+    role: appendix
+  source_bindings:
+  - adapter: directory-tree
+    line: 16
+    locator: section
+    path: sources/part-c/en/sections/aa-appendix-a-style-sheet.adoc
+    root: "."
+  title: Appendix A - Style Sheet (Portion of INT Chart 402)
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: en
+    locale: en
+    script: Latn
+    stage: in-force
+- id: s4-fr
+  identity:
+    canonical: urn:ihO:std:ihO:S-4
+    content_hash: sha256:b274492fd995b0f90f3cad1347ea91aa97047664897701f17b8ebef871fc0395
+  kind: publication
+  metadata:
+    collection: s-4
+    collection_name: IHO S-4 Regulations of the IHO for International (INT) Charts
+      and Chart Specifications of the IHO
+    date_created: 03-2026
+    docidentifier: IHO S-4 (all parts)
+    edition: 4.10.0
+    organization: 'IHO: International Hydrographic Organization'
+    title: IHO S-4
+  source_bindings:
+  - adapter: manifest
+    locator: metanorma.collection
+    path: metanorma.yml
+    root: "."
+  - adapter: manifest
+    locator: bibdata
+    path: collection.yml
+    root: "."
+  title: Règlement de l'OHI pour les cartes internationales (INT) et spécifications
+    cartographiques de l'OHI
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: fr
+    locale: fr
+    script: Latn
+    stage: in-force
+- id: edition-4.10.0-fr
+  identity:
+    canonical: urn:ihO:std:ihO:S-4:edition:4.10.0
+    content_hash: sha256:9579f8858c77d81fc9d9c4a1d9b5f546d15e290c93638f564ea3c6de3a7e5366
+  kind: edition
+  metadata:
+    collection_identifier: IHO S-4
+    committee: hssc
+    copyright_year: '2026'
+    date_created: 03-2026
+    docnumber: '4'
+    doctype: standard
+    document_title: Règlement de l'OHI pour les cartes internationales (INT) et spécifications
+      cartographiques de l'OHI
+    edition: 4.10.0
+    published_date: '2026-03-01'
+    series: S
+    status: in-force
+    workgroup: ncwg
+  source_bindings:
+  - adapter: directory-tree
+    locator: document
+    path: sources/front/fr/document.adoc
+    root: "."
+  title: Règlement de l'OHI pour les cartes internationales (INT) et spécifications
+    cartographiques de l'OHI
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: fr
+    locale: fr
+    script: Latn
+    stage: in-force
+- id: part-a-fr
+  identity:
+    canonical: urn:ihO:std:ihO:S-4:part:a
+    content_hash: sha256:64ce39c8f984d2aee9d5f45bdc0912f8cd04a6592172cdbf4dbc9c78a7de1c71
+  kind: part
+  metadata:
+    collection_identifier: IHO S-4 Part A
+    committee: hssc
+    copyright_year: '2026'
+    docnumber: '4'
+    doctype: regulation
+    document_title: Regulations of the IHO for International (INT) Charts and Chart
+      Specifications of the IHO
+    edition: 4.10.0
+    part: a
+    partnumber: A
+    published_date: '2026-03-01'
+    series: S
+    status: in-force
+    title_part: Regulations of the IHO for International (INT) Charts
+    workgroup: ncwg
+  source_bindings:
+  - adapter: directory-tree
+    locator: document
+    path: sources/part-a/fr/document.adoc
+    root: "."
+  title: Regulations of the IHO for International (INT) Charts
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: fr
+    locale: fr
+    script: Latn
+    stage: in-force
+- id: part-a-section-record-of-updates-fr
+  identity:
+    canonical: urn:ihO:std:ihO:S-4:part:a:section:record-of-updates
+    content_hash: sha256:9931f4b0bfc15dbff7015be9b1898a54b3ebb562d87a2e48be26921803fc1444
+  kind: section
+  metadata:
+    heading_level: 2
+    manifest_index: 1
+    part: a
+    role: record-of-updates
+  source_bindings:
+  - adapter: directory-tree
+    line: 16
+    locator: section
+    path: sources/part-a/fr/sections/01-record-of-updates.adoc
+    root: "."
+  title: Record of updates
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: fr
+    locale: fr
+    script: Latn
+    stage: in-force
+- id: part-a-section-100-fr
+  identity:
+    canonical: urn:ihO:std:ihO:S-4:part:a:section:100
+    content_hash: sha256:8d2053c57b53c1f791a2a00f5fda3aae44115c1d9fe158a2186a3360ba71987f
+  kind: section
+  metadata:
+    heading_level: 2
+    manifest_index: 3
+    number: '100'
+    part: a
+    role: section
+  source_bindings:
+  - adapter: directory-tree
+    line: 15
+    locator: section
+    path: sources/part-a/fr/sections/100-general.adoc
+    root: "."
+  title: Section 100 - General
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: fr
+    locale: fr
+    script: Latn
+    stage: in-force
+- id: clause-A-101-fr
+  identity:
+    aliases:
+    - A-101
+    canonical: urn:ihO:std:ihO:S-4:clause:A-101
+    content_hash: sha256:8d2053c57b53c1f791a2a00f5fda3aae44115c1d9fe158a2186a3360ba71987f
+  kind: clause
+  metadata:
+    anchor: A-101
+    heading_level: 3
+    number: A-101
+    part: a
+    section: '100'
+    source_order: 1
+  source_bindings:
+  - adapter: directory-tree
+    line: 26
+    locator: anchor:A-101
+    path: sources/part-a/fr/sections/100-general.adoc
+    root: "."
+  title: A-101 Purpose of International Charts
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: fr
+    locale: fr
+    script: Latn
+    stage: in-force
+- id: clause-A-102-fr
+  identity:
+    aliases:
+    - A-102
+    canonical: urn:ihO:std:ihO:S-4:clause:A-102
+    content_hash: sha256:8d2053c57b53c1f791a2a00f5fda3aae44115c1d9fe158a2186a3360ba71987f
+  kind: clause
+  metadata:
+    anchor: A-102
+    heading_level: 3
+    number: A-102
+    part: a
+    section: '100'
+    source_order: 2
+  source_bindings:
+  - adapter: directory-tree
+    line: 31
+    locator: anchor:A-102
+    path: sources/part-a/fr/sections/100-general.adoc
+    root: "."
+  title: A-102 International Charting Principles
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: fr
+    locale: fr
+    script: Latn
+    stage: in-force
+- id: part-a-section-200-fr
+  identity:
+    canonical: urn:ihO:std:ihO:S-4:part:a:section:200
+    content_hash: sha256:e4e7d377390f6b4d6bdd153fa61e1d80a2beed6c7314c0b4b8e22e27dab68172
+  kind: section
+  metadata:
+    heading_level: 2
+    manifest_index: 4
+    number: '200'
+    part: a
+    role: section
+  source_bindings:
+  - adapter: directory-tree
+    line: 15
+    locator: section
+    path: sources/part-a/fr/sections/200-schemes-of-international-charts.adoc
+    root: "."
+  title: Section 200 - Schemes of International Charts
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: fr
+    locale: fr
+    script: Latn
+    stage: in-force
+- id: clause-A-204-fr
+  identity:
+    aliases:
+    - A-204
+    canonical: urn:ihO:std:ihO:S-4:clause:A-204
+    content_hash: sha256:e4e7d377390f6b4d6bdd153fa61e1d80a2beed6c7314c0b4b8e22e27dab68172
+  kind: clause
+  metadata:
+    anchor: A-204
+    heading_level: 3
+    number: A-204
+    part: a
+    section: '200'
+    source_order: 4
+  source_bindings:
+  - adapter: directory-tree
+    line: 41
+    locator: anchor:A-204
+    path: sources/part-a/fr/sections/200-schemes-of-international-charts.adoc
+    root: "."
+  title: A-204 Chart Numbering
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: fr
+    locale: fr
+    script: Latn
+    stage: in-force
+- id: part-c-fr
+  identity:
+    canonical: urn:ihO:std:ihO:S-4:part:c
+    content_hash: sha256:cd3f1fbedd3b10c63886eb998a91e56ca8485c21a2414b1c5b643ee5e9018f1f
+  kind: part
+  metadata:
+    collection_identifier: IHO S-4 Part C
+    committee: hssc
+    copyright_year: '2026'
+    docnumber: '4'
+    doctype: specification
+    document_title: Regulations of the IHO for International (INT) Charts and Chart
+      Specifications of the IHO
+    edition: 4.10.0
+    part: c
+    partnumber: C
+    published_date: '2026-03-01'
+    series: S
+    status: in-force
+    title_part: Chart Specifications of the IHO for Small-Scale International (INT)
+      Charts
+    workgroup: ncwg
+  source_bindings:
+  - adapter: directory-tree
+    locator: document
+    path: sources/part-c/fr/document.adoc
+    root: "."
+  title: Chart Specifications of the IHO for Small-Scale International (INT) Charts
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: fr
+    locale: fr
+    script: Latn
+    stage: in-force
+- id: part-c-section-appendix-a-fr
+  identity:
+    canonical: urn:ihO:std:ihO:S-4:part:c:section:appendix-a
+    content_hash: sha256:6fe9c716574d3b2a1b52af14dd47b255471afb92eb549ffb2ae78551dcbad2c4
+  kind: annex
+  metadata:
+    heading_level: 2
+    manifest_index: 6
+    number: A
+    part: c
+    role: appendix
+  source_bindings:
+  - adapter: directory-tree
+    line: 16
+    locator: section
+    path: sources/part-c/fr/sections/aa-appendix-a-style-sheet.adoc
+    root: "."
+  title: Appendix A - Style Sheet (Portion of INT Chart 402)
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: fr
+    locale: fr
+    script: Latn
+    stage: in-force
+- id: s4-es
+  identity:
+    canonical: urn:ihO:std:ihO:S-4
+    content_hash: sha256:b274492fd995b0f90f3cad1347ea91aa97047664897701f17b8ebef871fc0395
+  kind: publication
+  metadata:
+    collection: s-4
+    collection_name: IHO S-4 Regulations of the IHO for International (INT) Charts
+      and Chart Specifications of the IHO
+    date_created: 03-2026
+    docidentifier: IHO S-4 (all parts)
+    edition: 4.10.0
+    organization: 'IHO: International Hydrographic Organization'
+    title: IHO S-4
+  source_bindings:
+  - adapter: manifest
+    locator: metanorma.collection
+    path: metanorma.yml
+    root: "."
+  - adapter: manifest
+    locator: bibdata
+    path: collection.yml
+    root: "."
+  title: Reglamento de la OHI para cartas internacionales (INT) y especificaciones
+    cartográficas de la OHI
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: es
+    locale: es
+    script: Latn
+    stage: in-force
+- id: edition-4.10.0-es
+  identity:
+    canonical: urn:ihO:std:ihO:S-4:edition:4.10.0
+    content_hash: sha256:83c37dafc5db70ad567c58d306d2e18491a91ee301d4d6741c28ac38a3e17158
+  kind: edition
+  metadata:
+    collection_identifier: IHO S-4
+    committee: hssc
+    copyright_year: '2026'
+    date_created: 03-2026
+    docnumber: '4'
+    doctype: standard
+    document_title: Reglamento de la OHI para cartas internacionales (INT) y especificaciones
+      cartográficas de la OHI
+    edition: 4.10.0
+    published_date: '2026-03-01'
+    series: S
+    status: in-force
+    workgroup: ncwg
+  source_bindings:
+  - adapter: directory-tree
+    locator: document
+    path: sources/front/es/document.adoc
+    root: "."
+  title: Reglamento de la OHI para cartas internacionales (INT) y especificaciones
+    cartográficas de la OHI
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: es
+    locale: es
+    script: Latn
+    stage: in-force
+- id: part-a-es
+  identity:
+    canonical: urn:ihO:std:ihO:S-4:part:a
+    content_hash: sha256:96fc5f2e877af51000ec2c77e28a66e9e547a81f7816c80dd93a8eaf6da1edef
+  kind: part
+  metadata:
+    collection_identifier: IHO S-4 Part A
+    committee: hssc
+    copyright_year: '2026'
+    docnumber: '4'
+    doctype: regulation
+    document_title: Regulations of the IHO for International (INT) Charts and Chart
+      Specifications of the IHO
+    edition: 4.10.0
+    part: a
+    partnumber: A
+    published_date: '2026-03-01'
+    series: S
+    status: in-force
+    title_part: Regulations of the IHO for International (INT) Charts
+    workgroup: ncwg
+  source_bindings:
+  - adapter: directory-tree
+    locator: document
+    path: sources/part-a/es/document.adoc
+    root: "."
+  title: Regulations of the IHO for International (INT) Charts
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: es
+    locale: es
+    script: Latn
+    stage: in-force
+- id: part-a-section-record-of-updates-es
+  identity:
+    canonical: urn:ihO:std:ihO:S-4:part:a:section:record-of-updates
+    content_hash: sha256:9931f4b0bfc15dbff7015be9b1898a54b3ebb562d87a2e48be26921803fc1444
+  kind: section
+  metadata:
+    heading_level: 2
+    manifest_index: 1
+    part: a
+    role: record-of-updates
+  source_bindings:
+  - adapter: directory-tree
+    line: 16
+    locator: section
+    path: sources/part-a/es/sections/01-record-of-updates.adoc
+    root: "."
+  title: Record of updates
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: es
+    locale: es
+    script: Latn
+    stage: in-force
+- id: part-a-section-100-es
+  identity:
+    canonical: urn:ihO:std:ihO:S-4:part:a:section:100
+    content_hash: sha256:8d2053c57b53c1f791a2a00f5fda3aae44115c1d9fe158a2186a3360ba71987f
+  kind: section
+  metadata:
+    heading_level: 2
+    manifest_index: 3
+    number: '100'
+    part: a
+    role: section
+  source_bindings:
+  - adapter: directory-tree
+    line: 15
+    locator: section
+    path: sources/part-a/es/sections/100-general.adoc
+    root: "."
+  title: Section 100 - General
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: es
+    locale: es
+    script: Latn
+    stage: in-force
+- id: clause-A-101-es
+  identity:
+    aliases:
+    - A-101
+    canonical: urn:ihO:std:ihO:S-4:clause:A-101
+    content_hash: sha256:8d2053c57b53c1f791a2a00f5fda3aae44115c1d9fe158a2186a3360ba71987f
+  kind: clause
+  metadata:
+    anchor: A-101
+    heading_level: 3
+    number: A-101
+    part: a
+    section: '100'
+    source_order: 1
+  source_bindings:
+  - adapter: directory-tree
+    line: 26
+    locator: anchor:A-101
+    path: sources/part-a/es/sections/100-general.adoc
+    root: "."
+  title: A-101 Purpose of International Charts
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: es
+    locale: es
+    script: Latn
+    stage: in-force
+- id: clause-A-102-es
+  identity:
+    aliases:
+    - A-102
+    canonical: urn:ihO:std:ihO:S-4:clause:A-102
+    content_hash: sha256:8d2053c57b53c1f791a2a00f5fda3aae44115c1d9fe158a2186a3360ba71987f
+  kind: clause
+  metadata:
+    anchor: A-102
+    heading_level: 3
+    number: A-102
+    part: a
+    section: '100'
+    source_order: 2
+  source_bindings:
+  - adapter: directory-tree
+    line: 31
+    locator: anchor:A-102
+    path: sources/part-a/es/sections/100-general.adoc
+    root: "."
+  title: A-102 International Charting Principles
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: es
+    locale: es
+    script: Latn
+    stage: in-force
+- id: part-a-section-200-es
+  identity:
+    canonical: urn:ihO:std:ihO:S-4:part:a:section:200
+    content_hash: sha256:e4e7d377390f6b4d6bdd153fa61e1d80a2beed6c7314c0b4b8e22e27dab68172
+  kind: section
+  metadata:
+    heading_level: 2
+    manifest_index: 4
+    number: '200'
+    part: a
+    role: section
+  source_bindings:
+  - adapter: directory-tree
+    line: 15
+    locator: section
+    path: sources/part-a/es/sections/200-schemes-of-international-charts.adoc
+    root: "."
+  title: Section 200 - Schemes of International Charts
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: es
+    locale: es
+    script: Latn
+    stage: in-force
+- id: clause-A-204-es
+  identity:
+    aliases:
+    - A-204
+    canonical: urn:ihO:std:ihO:S-4:clause:A-204
+    content_hash: sha256:e4e7d377390f6b4d6bdd153fa61e1d80a2beed6c7314c0b4b8e22e27dab68172
+  kind: clause
+  metadata:
+    anchor: A-204
+    heading_level: 3
+    number: A-204
+    part: a
+    section: '200'
+    source_order: 4
+  source_bindings:
+  - adapter: directory-tree
+    line: 41
+    locator: anchor:A-204
+    path: sources/part-a/es/sections/200-schemes-of-international-charts.adoc
+    root: "."
+  title: A-204 Chart Numbering
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: es
+    locale: es
+    script: Latn
+    stage: in-force
+- id: part-c-es
+  identity:
+    canonical: urn:ihO:std:ihO:S-4:part:c
+    content_hash: sha256:789dbf363da536844f8bb435e2001d471c009dd5a751ac18c786133c03adbe5f
+  kind: part
+  metadata:
+    collection_identifier: IHO S-4 Part C
+    committee: hssc
+    copyright_year: '2026'
+    docnumber: '4'
+    doctype: specification
+    document_title: Regulations of the IHO for International (INT) Charts and Chart
+      Specifications of the IHO
+    edition: 4.10.0
+    part: c
+    partnumber: C
+    published_date: '2026-03-01'
+    series: S
+    status: in-force
+    title_part: Chart Specifications of the IHO for Small-Scale International (INT)
+      Charts
+    workgroup: ncwg
+  source_bindings:
+  - adapter: directory-tree
+    locator: document
+    path: sources/part-c/es/document.adoc
+    root: "."
+  title: Chart Specifications of the IHO for Small-Scale International (INT) Charts
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: es
+    locale: es
+    script: Latn
+    stage: in-force
+- id: part-c-section-appendix-a-es
+  identity:
+    canonical: urn:ihO:std:ihO:S-4:part:c:section:appendix-a
+    content_hash: sha256:6fe9c716574d3b2a1b52af14dd47b255471afb92eb549ffb2ae78551dcbad2c4
+  kind: annex
+  metadata:
+    heading_level: 2
+    manifest_index: 6
+    number: A
+    part: c
+    role: appendix
+  source_bindings:
+  - adapter: directory-tree
+    line: 16
+    locator: section
+    path: sources/part-c/es/sections/aa-appendix-a-style-sheet.adoc
+    root: "."
+  title: Appendix A - Style Sheet (Portion of INT Chart 402)
+  variant:
+    direction: ltr
+    edition: 4.10.0
+    language: es
+    locale: es
+    script: Latn
+    stage: in-force
+relations:
+- from: s4-en
+  order: 1
+  role: edition
+  to: edition-4.10.0-en
+  type: contains
+- from: edition-4.10.0-en
+  order: 2
+  role: part
+  to: part-a-en
+  type: contains
+- from: part-a-en
+  order: 2
+  role: record-of-updates
+  to: part-a-section-record-of-updates-en
+  type: contains
+- from: part-a-section-record-of-updates-en
+  order: 11
+  role: update-record
+  to: update-record-part-a-a-204-4-5-0-en
+  type: contains
+- from: update-record-part-a-a-204-4-5-0-en
+  metadata:
+    recorded_in: 4.5.0
+    target: A-204
+  role: amendment
+  to: urn:ihO:std:ihO:S-4:clause:A-204
+  type: amends
+- from: part-a-en
+  order: 3
+  role: section
+  to: part-a-section-100-en
+  type: contains
+- from: part-a-section-100-en
+  order: 1
+  role: clause
+  to: clause-A-101-en
+  type: contains
+- from: part-a-section-100-en
+  order: 2
+  role: clause
+  to: clause-A-102-en
+  type: contains
+- from: part-a-en
+  order: 4
+  role: section
+  to: part-a-section-200-en
+  type: contains
+- from: part-a-section-200-en
+  order: 4
+  role: clause
+  to: clause-A-204-en
+  type: contains
+- from: edition-4.10.0-en
+  order: 4
+  role: part
+  to: part-c-en
+  type: contains
+- from: part-c-en
+  order: 6
+  role: appendix
+  to: part-c-section-appendix-a-en
+  type: contains
+- from: s4-fr
+  order: 1
+  role: edition
+  to: edition-4.10.0-fr
+  type: contains
+- from: edition-4.10.0-fr
+  order: 2
+  role: part
+  to: part-a-fr
+  type: contains
+- from: part-a-fr
+  order: 2
+  role: record-of-updates
+  to: part-a-section-record-of-updates-fr
+  type: contains
+- from: part-a-fr
+  order: 3
+  role: section
+  to: part-a-section-100-fr
+  type: contains
+- from: part-a-section-100-fr
+  order: 1
+  role: clause
+  to: clause-A-101-fr
+  type: contains
+- from: part-a-section-100-fr
+  order: 2
+  role: clause
+  to: clause-A-102-fr
+  type: contains
+- from: part-a-fr
+  order: 4
+  role: section
+  to: part-a-section-200-fr
+  type: contains
+- from: part-a-section-200-fr
+  order: 4
+  role: clause
+  to: clause-A-204-fr
+  type: contains
+- from: edition-4.10.0-fr
+  order: 4
+  role: part
+  to: part-c-fr
+  type: contains
+- from: part-c-fr
+  order: 6
+  role: appendix
+  to: part-c-section-appendix-a-fr
+  type: contains
+- from: s4-es
+  order: 1
+  role: edition
+  to: edition-4.10.0-es
+  type: contains
+- from: edition-4.10.0-es
+  order: 2
+  role: part
+  to: part-a-es
+  type: contains
+- from: part-a-es
+  order: 2
+  role: record-of-updates
+  to: part-a-section-record-of-updates-es
+  type: contains
+- from: part-a-es
+  order: 3
+  role: section
+  to: part-a-section-100-es
+  type: contains
+- from: part-a-section-100-es
+  order: 1
+  role: clause
+  to: clause-A-101-es
+  type: contains
+- from: part-a-section-100-es
+  order: 2
+  role: clause
+  to: clause-A-102-es
+  type: contains
+- from: part-a-es
+  order: 4
+  role: section
+  to: part-a-section-200-es
+  type: contains
+- from: part-a-section-200-es
+  order: 4
+  role: clause
+  to: clause-A-204-es
+  type: contains
+- from: edition-4.10.0-es
+  order: 4
+  role: part
+  to: part-c-es
+  type: contains
+- from: part-c-es
+  order: 6
+  role: appendix
+  to: part-c-section-appendix-a-es
+  type: contains

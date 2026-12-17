@@ -6,5 +6,16 @@ org_name: Organización Hidrográfica Internacional
 org_abbrev: OHI
 published_on: Publicado
 all_rights_reserved: Todos los derechos reservados
+view_labels:
+  publication: Publicación
+  edition: Edición
+  part: Parte
+  section: Sección
+  annex: Anexo
+  appendix: Apéndice
+  supplement: Suplemento
+  clause: Cláusula
+  record_of_updates: Registro de actualizaciones
+  records_of_updates: Registros de actualizaciones
 punct:
   biblio-field-delimiter: ", "

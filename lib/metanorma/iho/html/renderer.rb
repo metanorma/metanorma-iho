@@ -64,7 +64,7 @@ module Metanorma
           edition = iho_edition(bibdata)
           identity = [
             docnumber ? "S-#{docnumber}" : nil,
-            edition ? "Edition #{edition}" : nil,
+            edition ? "#{iho_label('edition', 'Edition')} #{edition}" : nil,
           ].compact.join(" · ")
           lines << identity unless identity.empty?
 
@@ -81,6 +81,18 @@ module Metanorma
             "extra_attrs" => "",
             "content" => escape_html(l),
           }) }.join
+        end
+
+        # Locale label from the flavor's view label vocabulary, with the
+        # document language's flavor table as the fallback and an English
+        # default for documents whose labels predate the vocabulary.
+        def iho_label(key, default)
+          labels = i18n_labels["view_labels"]
+          value = labels.is_a?(Hash) ? labels[key] : nil
+          if value.to_s.empty?
+            value = Metanorma::Iho::LocaleLabels.view_labels(language)[key]
+          end
+          value.is_a?(String) && !value.empty? ? value : default
         end
 
         def scalar_bibdata_value(bibdata, attr_name)
