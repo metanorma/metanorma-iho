@@ -372,6 +372,10 @@
 											<!--<xsl:apply-templates /> -->
 											<xsl:copy-of select="$page_sequence_content"/>
 
+											<xsl:if test="position() = last()">
+												<fo:block id="lastBlock{$num}" font-size="1pt" keep-with-previous="always" role="SKIP"><fo:wrapper role="artifact"> </fo:wrapper></fo:block>
+											</xsl:if>
+
 											<xsl:if test="$table_if = 'true'"><fo:block/></xsl:if>
 										</fo:block-container>
 									</fo:flow>
