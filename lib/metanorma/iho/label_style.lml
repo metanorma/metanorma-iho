@@ -28,13 +28,16 @@ instance IhoLabelStyle < LabelStyle {
     "id:subclause_note_labeller",
     "id:subclause_example_labeller",
     "id:figure_labeller",
+    "id:clause_figure_labeller",
     "id:annex_figure_labeller",
     "id:subfigure_labeller",
     "id:table_labeller",
+    "id:clause_table_labeller",
     "id:annex_table_labeller",
     "id:note_labeller",
     "id:example_labeller",
     "id:formula_labeller",
+    "id:clause_formula_labeller",
     "id:annex_formula_labeller",
     "id:list_labeller",
     "id:annex_list_labeller",
@@ -66,12 +69,14 @@ instance IhoLabelStyle < LabelStyle {
     AnnexSubclauseLabelTemplate,
     AnnexSubclauseGlobalLabelTemplate,
     FigureLabelTemplate,
+    ClauseFigureLabelTemplate,
     FigureGlobalLabelTemplate,
     AnnexFigureLabelTemplate,
     AnnexFigureGlobalLabelTemplate,
     SubfigureLabelTemplate,
     SubfigureGlobalLabelTemplate,
     TableLabelTemplate,
+    ClauseTableLabelTemplate,
     TableGlobalLabelTemplate,
     AnnexTableLabelTemplate,
     AnnexTableGlobalLabelTemplate,
@@ -84,6 +89,7 @@ instance IhoLabelStyle < LabelStyle {
     ExampleSingleGlobalLabelTemplate,
     ExampleMultipleGlobalLabelTemplate,
     FormulaLabelTemplate,
+    ClauseFormulaLabelTemplate,
     FormulaGlobalLabelTemplate,
     AnnexFormulaLabelTemplate,
     AnnexFormulaGlobalLabelTemplate,
@@ -293,6 +299,22 @@ instance FigureLabeller < Labeller {
   definition "Labeller for figures in the main document"
 }
 
+instance ClauseFigureLabelTemplate < LabelTemplate {
+  pattern = "{figure} %pn-%n"
+  definition "Template for figures numbered by clause"
+}
+
+instance ClauseFigureLabeller < Labeller {
+  id = "clause_figure_labeller"
+  sequence = DecimalNumericSequence
+  context = ClauseContext
+  parent = ClauseLabeller
+  type = "figure"
+  template = ClauseFigureLabelTemplate
+  global_template = ClauseFigureLabelTemplate
+  definition "Labeller for figures in clauses: the count restarts in each clause"
+}
+
 instance AnnexFigureLabelTemplate < LabelTemplate {
   pattern = "{figure} %pn.%n"
   definition "Template for local figure references in annexes"
@@ -316,18 +338,18 @@ instance AnnexFigureLabeller < Labeller {
 
 // Subfigure labeling
 instance SubfigureLabelTemplate < LabelTemplate {
-  pattern = "{figure} %pn %n)"
+  pattern = "{figure} %pn-%n"
   definition "Template for local subfigure references"
 }
 
 instance SubfigureGlobalLabelTemplate < LabelTemplate {
-  pattern = "{figure} %pn %n)"
+  pattern = "{figure} %pn-%n"
   definition "Template for global subfigure references"
 }
 
 instance SubfigureLabeller < Labeller {
   id = "subfigure_labeller"
-  sequence = AlphaLowerNumericSequence
+  sequence = DecimalNumericSequence
   context = DocumentContext
   parent = FigureLabeller
   type = "subfigure"
@@ -355,6 +377,22 @@ instance TableLabeller < Labeller {
   template = TableLabelTemplate
   global_template = TableGlobalLabelTemplate
   definition "Labeller for tables in the main document"
+}
+
+instance ClauseTableLabelTemplate < LabelTemplate {
+  pattern = "{table} %pn-%n"
+  definition "Template for tables numbered by clause"
+}
+
+instance ClauseTableLabeller < Labeller {
+  id = "clause_table_labeller"
+  sequence = DecimalNumericSequence
+  context = ClauseContext
+  parent = ClauseLabeller
+  type = "table"
+  template = ClauseTableLabelTemplate
+  global_template = ClauseTableLabelTemplate
+  definition "Labeller for tables in clauses: the count restarts in each clause"
 }
 
 instance AnnexTableLabelTemplate < LabelTemplate {
@@ -501,6 +539,22 @@ instance FormulaLabeller < Labeller {
   template = FormulaLabelTemplate
   global_template = FormulaGlobalLabelTemplate
   definition "Labeller for formulas in the main document"
+}
+
+instance ClauseFormulaLabelTemplate < LabelTemplate {
+  pattern = "(%pn-%n)"
+  definition "Template for formulas numbered by clause"
+}
+
+instance ClauseFormulaLabeller < Labeller {
+  id = "clause_formula_labeller"
+  sequence = DecimalNumericSequence
+  context = ClauseContext
+  parent = ClauseLabeller
+  type = "formula"
+  template = ClauseFormulaLabelTemplate
+  global_template = ClauseFormulaLabelTemplate
+  definition "Labeller for formulas in clauses: the count restarts in each clause"
 }
 
 instance AnnexFormulaLabelTemplate < LabelTemplate {
