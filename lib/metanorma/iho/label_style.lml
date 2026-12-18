@@ -355,6 +355,7 @@ instance SubfigureLabeller < Labeller {
   context = DocumentContext
   parent = FigureLabeller
   type = "subfigure"
+  parent_separator = "-"
   template = SubfigureLabelTemplate
   global_template = SubfigureGlobalLabelTemplate
   definition "Labeller for subfigures in the document"

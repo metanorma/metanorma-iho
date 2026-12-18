@@ -88,5 +88,7 @@ RSpec.describe "the IHO LADL label-style profile" do
       "t" => ["Table A-1", "Table A-1"],
       "q" => ["(A-1)", "Formula (A-1)"],
     )
+    expect(%w[f1a f2a f3a f4a].map { |id| labels[id].hierarchical })
+      .to eq(%w[1-1-1 2-1-1 A-1-1 A-2-1])
   end
 end
