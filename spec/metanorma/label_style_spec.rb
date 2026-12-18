@@ -30,4 +30,21 @@ RSpec.describe "the IHO LADL label-style profile" do
     expect(%w[figure2 table2 formula2].map { |id| labels[id].value })
       .to eq(["Figure 2-1", "Table 2-1", "(2-1)"])
   end
+
+  # isodoc's own number for a subfigure is 1, 2, not a, b.
+  it "numbers subfigures 1, 2 within their figure" do
+    path = File.expand_path("../../lib/metanorma/iho/label_style.lml", __dir__)
+    subfigures = %w[s1 s2].map do |id|
+      { "id" => id, "type" => "subfigure", "children" => [] }
+    end
+    tree = {
+      "id" => "doc", "type" => "document", "context" => "DocumentContext",
+      "children" => [{ "id" => "f1", "type" => "figure",
+                       "children" => subfigures }]
+    }
+    labels = Kaleidl::Engine.new(Kaleidl.load_profile(path)).label(tree)
+      .labels_by_element_id
+
+    expect(%w[s1 s2].map { |id| labels[id].sequence_value }).to eq(%w[1 2])
+  end
 end
