@@ -310,18 +310,19 @@ instance ClauseFigureLabeller < Labeller {
   context = ClauseContext
   parent = ClauseLabeller
   type = "figure"
+  parent_separator = "-"
   template = ClauseFigureLabelTemplate
   global_template = ClauseFigureLabelTemplate
   definition "Labeller for figures in clauses: the count restarts in each clause"
 }
 
 instance AnnexFigureLabelTemplate < LabelTemplate {
-  pattern = "{figure} %pn.%n"
+  pattern = "{figure} %pn-%n"
   definition "Template for local figure references in annexes"
 }
 
 instance AnnexFigureGlobalLabelTemplate < LabelTemplate {
-  pattern = "{figure} %pn.%n"
+  pattern = "{figure} %pn-%n"
   definition "Template for global figure references in annexes"
 }
 
@@ -331,6 +332,7 @@ instance AnnexFigureLabeller < Labeller {
   context = AnnexContext
   parent = AnnexLabeller
   type = "figure"
+  parent_separator = "-"
   template = AnnexFigureLabelTemplate
   global_template = AnnexFigureGlobalLabelTemplate
   definition "Labeller for figures in annexes"
@@ -396,12 +398,12 @@ instance ClauseTableLabeller < Labeller {
 }
 
 instance AnnexTableLabelTemplate < LabelTemplate {
-  pattern = "{table} %pn.%n"
+  pattern = "{table} %pn-%n"
   definition "Template for local table references in annexes"
 }
 
 instance AnnexTableGlobalLabelTemplate < LabelTemplate {
-  pattern = "{table} %pn.%n"
+  pattern = "{table} %pn-%n"
   definition "Template for global table references in annexes"
 }
 
@@ -558,12 +560,12 @@ instance ClauseFormulaLabeller < Labeller {
 }
 
 instance AnnexFormulaLabelTemplate < LabelTemplate {
-  pattern = "(%pn.%n)"
+  pattern = "(%pn-%n)"
   definition "Template for local formula references in annexes"
 }
 
 instance AnnexFormulaGlobalLabelTemplate < LabelTemplate {
-  pattern = "Formula (%pn.%n)"
+  pattern = "Formula (%pn-%n)"
   definition "Template for global formula references in annexes"
 }
 

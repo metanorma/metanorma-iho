@@ -47,4 +47,46 @@ RSpec.describe "the IHO LADL label-style profile" do
 
     expect(%w[s1 s2].map { |id| labels[id].sequence_value }).to eq(%w[1 2])
   end
+
+  # isodoc joins an asset to its clause or annex with "-", and a subfigure
+  # to its figure likewise, while clauses stay dotted ("A.1").
+  it "joins figure and subfigure numbers with hyphens in clauses and annexes" do
+    path = File.expand_path("../../lib/metanorma/iho/label_style.lml", __dir__)
+    node = lambda do |id, type, children = [], context = nil|
+      { "id" => id, "type" => type, "children" => children,
+        "context" => context }.compact
+    end
+    figure = lambda do |id|
+      node.call(id, "figure", [node.call("#{id}a", "subfigure")])
+    end
+    annex_clause = node.call("a1", "clause", [figure.call("f4")],
+                             "AnnexClauseContext")
+    annex = node.call("a", "annex",
+                      [figure.call("f3"), node.call("t", "table"),
+                       node.call("q", "formula"), annex_clause],
+                      "AnnexContext")
+    clauses = %w[1 2].map do |n|
+      node.call("c#{n}", "clause", [figure.call("f#{n}")], "ClauseContext")
+    end
+    tree = node.call("doc", "document", clauses + [annex], "DocumentContext")
+    labels = Kaleidl::Engine.new(Kaleidl.load_profile(path)).label(tree)
+      .labels_by_element_id
+    printed = %w[f1 f1a f2 f2a a1 f3 f3a f4 f4a t q].to_h do |id|
+      [id, [labels[id].value, labels[id].reference]]
+    end
+
+    expect(printed).to eq(
+      "f1" => ["Figure 1-1", "Figure 1-1"],
+      "f1a" => ["Figure 1-1-1", "Figure 1-1-1"],
+      "f2" => ["Figure 2-1", "Figure 2-1"],
+      "f2a" => ["Figure 2-1-1", "Figure 2-1-1"],
+      "a1" => ["A.1", "A.1"],
+      "f3" => ["Figure A-1", "Figure A-1"],
+      "f3a" => ["Figure A-1-1", "Figure A-1-1"],
+      "f4" => ["Figure A-2", "Figure A-2"],
+      "f4a" => ["Figure A-2-1", "Figure A-2-1"],
+      "t" => ["Table A-1", "Table A-1"],
+      "q" => ["(A-1)", "Formula (A-1)"],
+    )
+  end
 end
