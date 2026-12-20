@@ -5,8 +5,6 @@ gemspec
 
 # canonical line: relaton 3 finals over the α engine line
 gem "pubid", "~> 2.0"
-gem "isodoc-i18n", github: "metanorma/isodoc-i18n", branch: "main"
-gem "metanorma-document", "~> 0.5.15"
 gem "metanorma-iso", github: "metanorma/metanorma-iso", branch: "main"
 gem "metanorma-plugin-lutaml", github: "metanorma/metanorma-plugin-lutaml", branch: "main"
 
