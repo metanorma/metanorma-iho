@@ -1,5 +1,5 @@
 module Metanorma
   module Iho
-    VERSION = "1.4.22".freeze
+    VERSION = "1.4.23".freeze
   end
 end
