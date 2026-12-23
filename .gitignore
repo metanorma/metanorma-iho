@@ -5,6 +5,10 @@
 /coverage/
 /test.doc
 /test.err
+/test.xml
+/test.diagnostics.json
+/.diagnostics.json
+/.asciidoc.log.txt
 /test.html
 /test.pdf
 /test.presentation.xml
