@@ -11,6 +11,7 @@ module Metanorma
         super.merge(
           html: "html",
           doc: "doc",
+          docx: "docx",
           pdf: "pdf",
         )
       end
@@ -34,6 +35,9 @@ module Metanorma
         when :doc
           IsoDoc::Iho::WordConvert.new(options)
             .convert(inname, isodoc_node, nil, outname)
+        when :docx
+          require "metanorma/docx"
+          Metanorma::Docx.convert(isodoc_node || inname, outname)
         when :pdf
           IsoDoc::Iho::PdfConvert.new(options)
             .convert(inname, isodoc_node, nil, outname)
