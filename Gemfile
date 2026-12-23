@@ -5,6 +5,8 @@ gemspec
 
 # canonical line: relaton 3 finals over the α engine line
 gem "pubid", "~> 2.0"
+# Metanorma::Docx is not in a metanorma release yet (metanorma/metanorma#1930)
+gem "metanorma", github: "metanorma/metanorma", branch: "main"
 gem "metanorma-iso", github: "metanorma/metanorma-iso", branch: "main"
 gem "metanorma-plugin-lutaml", github: "metanorma/metanorma-plugin-lutaml", branch: "main"
 
