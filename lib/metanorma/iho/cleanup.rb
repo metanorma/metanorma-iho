@@ -1,3 +1,5 @@
+require_relative "specification_number"
+
 module Metanorma
   module Iho
     class Cleanup < ::Metanorma::Generic::Cleanup
@@ -57,6 +59,55 @@ module Metanorma
           p = parts[w] and m << "#{ID_LABELS[w.to_sym]} #{p}"
         end
         id.children = "#{id.text} #{ret.join(' ')}"
+      end
+
+      S4_DOCNUMBER = "4".freeze
+
+      SECTION_NUMBER_PREFIX = /
+        \A(?:Section|Sección)[[:space:]]+
+        (?<number>\d00)
+        [[:space:]]*[-–—][[:space:]]*
+      /x
+
+      FIRST_WORD = /\A(?<number>\S+)(?:[[:space:]]+|\z)/
+
+      AUTONUMBERED_CLAUSES =
+        "//sections//clause[title]" \
+        "[not(@number or @branch-number or @unnumbered = 'true')]".freeze
+
+      def sections_cleanup(xml)
+        super
+        s4_clause_numbers_cleanup(xml)
+      end
+
+      def s4_clause_numbers_cleanup(xml)
+        part = s4_part(xml) or return
+        xml.xpath(AUTONUMBERED_CLAUSES).each do |clause|
+          move_title_number_to_clause(clause, part)
+        end
+      end
+
+      def s4_part(xml)
+        identifier = xml.at("//bibdata/ext/structuredidentifier") or return
+        identifier.at("./docnumber")&.text == S4_DOCNUMBER or return
+        identifier.at("./part")&.text
+      end
+
+      def move_title_number_to_clause(clause, part)
+        title = clause.at("./title")
+        prefix = title_number_prefix(clause, title, part) or return
+        clause["number"] = prefix[:number]
+        title.children.first.content = prefix.post_match
+        title.remove if title.inner_html.strip.empty?
+      end
+
+      def title_number_prefix(clause, title, part)
+        title_start = title.children.first
+        title_start&.text? or return
+        clause.parent.name == "sections" and
+          return SECTION_NUMBER_PREFIX.match(title_start.text)
+        prefix = FIRST_WORD.match(title_start.text) or return
+        prefix if SpecificationNumber.valid?(prefix[:number], part: part)
       end
     end
   end

@@ -1,11 +1,27 @@
 require "isodoc/generic/xref"
+require_relative "../../metanorma/iho/specification_number"
 
 module IsoDoc
   module Iho
     class Counter < IsoDoc::XrefGen::Counter
+      def increment(node)
+        numbered_subclause?(node) and return self
+        super
+      end
+
+      private
+
+      def numbered_subclause?(node)
+        node.name == "clause" && %w(clause annex).include?(node.parent.name) &&
+          Metanorma::Iho::SpecificationNumber.valid?(node["number"])
+      end
     end
 
     class Xref < IsoDoc::Generic::Xref
+      def clause_counter(num = 0, opts = {})
+        Counter.new(num, { numerals: :arabic }.merge(opts))
+      end
+
       def hiersep
         "-"
       end
@@ -140,12 +156,24 @@ module IsoDoc
         lbl = clause_number_semx(parentnum, clause, num)
         @anchors[clause["id"]] =
           { label: lbl, level: level,
-            xref: labelled_autonum(@labels["subclause"], lbl),
+            xref: subclause_xref(clause, lbl),
             type: "clause", elem: @labels["subclause"] }
         i = Counter.new(0)
         clause.xpath(ns(SUBCLAUSES)).each do |c|
           section_names1(c, lbl, i.increment(c).print, level + 1)
         end
+      end
+
+      def clause_number_semx(parentnum, clause, num)
+        Metanorma::Iho::SpecificationNumber.valid?(clause["number"]) and
+          return semx(clause, clause["number"])
+        super
+      end
+
+      def subclause_xref(clause, label)
+        Metanorma::Iho::SpecificationNumber.valid?(clause["number"]) and
+          return label
+        labelled_autonum(@labels["subclause"], label)
       end
 
       def middle_sections
