@@ -67,34 +67,31 @@ RSpec.describe "publisher cover identity" do
     end
   end
 
-  # The CLI html/doc lanes render the legacy isodoc titlepage, whose
-  # identity comes from the org_name / org_abbrev labels; document
-  # bibdata drives those labels (publisher_identity).
-  describe "legacy titlepage lane" do
+  # The Word furniture takes its identity from the org_name / org_abbrev
+  # labels; document bibdata drives those labels (publisher_identity).
+  describe "isodoc labels" do
     let(:owner_name) { "World Meteorological Organization" }
     let(:owner_abbr) { "WMO" }
 
-    it "drives the org_name / org_abbrev labels from bibdata" do
+    def labels_for(source)
       pres = IsoDoc::Iho::PresentationXMLConvert.new({})
-        .convert("test", xml, true)
-      conv = IsoDoc::Iho::WordConvert.new({})
-      conv.convert("test", pres, true)
-      meta = conv.instance_variable_get(:@meta)
+        .convert("test", source, true)
+      host = IsoDoc::Iho::XrefHost.new({})
+      docxml, = host.convert_init(pres, "test", true)
+      host.info(docxml, nil)
+      host.labels
+    end
 
-      expect(meta.labels["org_abbrev"]).to eq("WMO")
-      expect(meta.labels["org_name"]).to eq("World Meteorological Organization")
+    it "drives the org_name / org_abbrev labels from bibdata" do
+      labels = labels_for(xml)
+      expect(labels["org_abbrev"]).to eq("WMO")
+      expect(labels["org_name"]).to eq("World Meteorological Organization")
     end
 
     it "keeps the IHO defaults when the document names no publisher" do
-      xml2 = xml.sub(%r{<contributor>.*?</contributor>}m, "")
-      pres2 = IsoDoc::Iho::PresentationXMLConvert.new({})
-        .convert("test", xml2, true)
-      conv = IsoDoc::Iho::WordConvert.new({})
-      conv.convert("test", pres2, true)
-      meta = conv.instance_variable_get(:@meta)
-
-      expect(meta.labels["org_abbrev"]).to eq("IHO")
-      expect(meta.labels["org_name"])
+      labels = labels_for(xml.sub(%r{<contributor>.*?</contributor>}m, ""))
+      expect(labels["org_abbrev"]).to eq("IHO")
+      expect(labels["org_name"])
         .to eq("International Hydrographic Organization")
     end
   end

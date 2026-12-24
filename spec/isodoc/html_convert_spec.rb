@@ -2,7 +2,7 @@ require "spec_helper"
 
 RSpec.describe IsoDoc::Iho do
   it "processes default metadata" do
-    csdc = IsoDoc::Iho::WordConvert.new({})
+    csdc = IsoDoc::Iho::XrefHost.new({})
     input = <<~"INPUT"
       <iho-standard xmlns="https://open.ribose.com/standards/iho">
       <bibdata type="standard">
