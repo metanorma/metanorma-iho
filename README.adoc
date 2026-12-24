@@ -21,6 +21,40 @@ See https://www.metanorma.com.
 
 See https://www.metanorma.com/author/iho/[Write IHO documents with Metanorma].
 
+=== S-4 Part documents
+
+IHO assigns the section and specification numbers of S-4. The numbers are
+permanent. In a Part document of S-4 (`:docnumber: 4` with `:partnumber:`), write
+each number at the start of the heading:
+
+[source,asciidoc]
+----
+= S-4 Regulations
+:docnumber: 4
+:partnumber: B
+
+[update-unit=B-400]
+== Section 400 - Hydrography and Aids to Navigation
+
+[[B-401]]
+=== B-401 Levels of Detail Charted
+
+[[B-521I]]
+=== B-521(I) Use of the Roman Alphabet on International Charts
+----
+
+* The IHO number replaces the automatic number of the heading.
+* A cross-reference to a specification shows only its number: `\<<B-401>>` gives
+"B-401".
+* A heading with only a number shows the number in line with the first paragraph.
+It is not in the HTML table of contents.
+* These rules apply to the clauses of the document body, not to annexes.
+* The part letter must be the same as the value of `:partnumber:`.
+* `Pubid::Iho` validates the specification numbers. A heading with a number that
+is not valid keeps its automatic number.
+* The `update-unit` attribute adds the section to the bibliographic data of the
+document as a `hasPart` relation.
+
 == Examples
 
 * Example documents are available at the https://github.com/metanorma/mn-samples-iho[mn-samples-iho] repository.
