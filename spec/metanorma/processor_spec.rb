@@ -1,6 +1,6 @@
 require "spec_helper"
 require "metanorma-core"
-require "fileutils"
+require "tmpdir"
 
 RSpec.describe Metanorma::Iho::Processor do
   registry = Metanorma::Registry.instance
@@ -16,7 +16,7 @@ RSpec.describe Metanorma::Iho::Processor do
 
   it "registers output formats against metanorma" do
     output = <<~OUTPUT
-      [[:doc, "doc"], [:docx, "docx"], [:html, "html"], [:pdf, "pdf"], [:presentation, "presentation.xml"], [:rxl, "rxl"], [:xml, "xml"]]
+      [[:doc, "docx"], [:docx, "docx"], [:html, "html"], [:pdf, "pdf"], [:presentation, "presentation.xml"], [:rxl, "rxl"], [:xml, "xml"]]
     OUTPUT
     expect(processor.output_formats.sort.to_s).to eq output.strip
   end
@@ -26,36 +26,20 @@ RSpec.describe Metanorma::Iho::Processor do
   end
 
   context "Word output" do
-    let(:dir) { Dir.mktmpdir("iho-docx") }
-    let(:inname) { File.join(dir, "in.presentation.xml") }
-
-    before do
-      input = <<~INPUT
-        #{ASCIIDOC_BLANK_HDR}
-
-        == Scope
-
-        Some text.
-      INPUT
-      xml = processor.input_to_isodoc(input, nil)
-      File.write(inname, xml)
-      allow(IsoDoc::Iho::WordConvert).to receive(:new).and_call_original
-    end
-
-    after { FileUtils.rm_rf(dir) }
-
-    it "writes a DOCX zip for :docx without the legacy WordConvert" do
-      out = File.join(dir, "out.docx")
-      processor.output(nil, inname, out, :docx)
-      expect(File.binread(out, 2)).to eq "PK"
-      expect(IsoDoc::Iho::WordConvert).not_to have_received(:new)
-    end
-
-    it "keeps :doc on the legacy converter, not a DOCX zip" do
-      out = File.join(dir, "out.doc")
-      processor.output(nil, inname, out, :doc)
-      expect(IsoDoc::Iho::WordConvert).to have_received(:new).at_least(:once)
-      expect(File.binread(out, 2)).not_to eq "PK"
+    %i[doc docx].each do |format|
+      it "writes :#{format} as DOCX, from presentation XML" do
+        expect(processor.use_presentation_xml(format)).to be true
+        Dir.mktmpdir do |dir|
+          inname = File.join(dir, "in.presentation.xml")
+          input = "#{ASCIIDOC_BLANK_HDR}\n== Scope\n\nSome text.\n"
+          xml = IsoDoc::Iho::PresentationXMLConvert.new({})
+            .convert("in", processor.input_to_isodoc(input, nil), true)
+          File.write(inname, xml)
+          out = File.join(dir, "out.#{processor.output_formats[format]}")
+          processor.output(nil, inname, out, format)
+          expect(File.binread(out, 2)).to eq "PK"
+        end
+      end
     end
   end
 
@@ -74,5 +58,4 @@ RSpec.describe Metanorma::Iho::Processor do
       .input_to_isodoc(input, nil)))
       .to be_xml_equivalent_to output
   end
-
 end

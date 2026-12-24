@@ -75,7 +75,7 @@ module Metanorma
       end
 
       def doc_converter(node)
-        IsoDoc::Iho::WordConvert.new(doc_extract_attributes(node))
+        IsoDoc::Iho::Docx::Converter.new(doc_extract_attributes(node))
       end
     end
   end

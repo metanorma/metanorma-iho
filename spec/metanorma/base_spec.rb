@@ -39,11 +39,13 @@ RSpec.describe Metanorma::Iho do
 
     FileUtils.rm_f "test.html"
     FileUtils.rm_f "test.doc"
+    FileUtils.rm_f "test.docx"
     FileUtils.rm_f "test.pdf"
     expect(strip_guid(Asciidoctor.convert(input, *OPTIONS)))
       .to be_equivalent_to output
     expect(File.exist?("test.html")).to be true
-    expect(File.exist?("test.doc")).to be true
+    expect(File.exist?("test.doc")).to be false
+    expect(File.binread("test.docx", 2)).to eq "PK"
     expect(File.exist?("test.pdf")).to be true
   end
 

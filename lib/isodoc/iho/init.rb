@@ -1,4 +1,6 @@
 require "isodoc"
+require "isodoc/generic/init"
+require_relative "base_convert"
 require_relative "metadata"
 require_relative "xref"
 
@@ -10,7 +12,7 @@ module IsoDoc
       end
 
       def xref_init(lang, script, _klass, labels, options)
-        html = WordConvert.new(language: lang, script: script)
+        html = XrefHost.new(language: lang, script: script)
         @xrefs = Xref.new(lang, script, html, labels, options)
       end
 
@@ -40,6 +42,16 @@ module IsoDoc
       def info(isoxml, out)
         @meta.series isoxml, out
         super
+      end
+    end
+
+    # Xref host: the flavor's converter behaviour without an output format.
+    class XrefHost < IsoDoc::Generic::XrefHost
+      include BaseConvert
+      include Init
+
+      def labels
+        @meta.labels
       end
     end
   end

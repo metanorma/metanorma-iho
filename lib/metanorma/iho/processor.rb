@@ -10,10 +10,17 @@ module Metanorma
       def output_formats
         super.merge(
           html: "html",
-          doc: "doc",
+          doc: "docx",
           docx: "docx",
           pdf: "pdf",
         )
+      end
+
+      # Both Word formats need the fmt-* renderings in presentation XML.
+      def use_presentation_xml(ext)
+        return true if %i[doc docx].include?(ext)
+
+        super
       end
 
       def version
@@ -32,12 +39,9 @@ module Metanorma
                   script: options[:script] || "Latn",
                   fonts: fonts.empty? ? nil : fonts
           ).convert(inname, isodoc_node, nil, outname)
-        when :doc
-          IsoDoc::Iho::WordConvert.new(options)
+        when :doc, :docx
+          IsoDoc::Iho::Docx::Converter.new(options)
             .convert(inname, isodoc_node, nil, outname)
-        when :docx
-          require "metanorma/docx"
-          Metanorma::Docx.convert(isodoc_node || inname, outname)
         when :pdf
           IsoDoc::Iho::PdfConvert.new(options)
             .convert(inname, isodoc_node, nil, outname)

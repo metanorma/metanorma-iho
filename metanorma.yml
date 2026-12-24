@@ -67,19 +67,7 @@ boilerplate:
   es: lib/metanorma/iho/boilerplate-es.adoc
 webfont:
   - "https://fonts.googleapis.com/css2?family=Fira+Code&display=swap"
-standardstylesheet: lib/isodoc/iho/html/iho.scss
-header: lib/isodoc/iho/html/header.html
-wordcoverpage: lib/isodoc/iho/html/word_iho_titlepage.html
-wordintropage: lib/isodoc/iho/html/word_iho_intro.html
-wordstylesheet: lib/isodoc/iho/html/wordstyle.scss
 pdf_stylesheet: lib/isodoc/iho/iho.specification.xsl
-word_bodyfont: 'Arial,sans-serif'
-word_headerfont: 'Arial,sans-serif'
-word_monospacefont: '"Fira Code",Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace'
-word_normalfontsize: "12.0pt"
-word_smallerfontsize: "11.0pt"
-word_monospacefontsize: "10.0pt"
-word_footnotefontsize: "10.0pt"
 docid_template: "{% if docnumeric %}{% if seriesabbr %}{{seriesabbr}}{%else%}S{%endif%}-{{ docnumeric }}{% if stageabbr %}({{ stageabbr }}){%endif%}{% endif %}"
 published_stages:
   - in-force

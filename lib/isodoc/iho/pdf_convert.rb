@@ -1,6 +1,7 @@
 require "isodoc"
 require "metanorma-generic"
 require_relative "base_convert"
+require_relative "init"
 
 module IsoDoc
   module Iho

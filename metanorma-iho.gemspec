@@ -30,6 +30,8 @@ Gem::Specification.new do |spec|
   spec.add_dependency "pubid", "~> 2.0", ">= 2.0.30"
   spec.add_runtime_dependency "relaton", ">= 3.1.35"
   spec.add_dependency "metanorma", "~> 3.6.0"
+  # The DOCX adapter builds on the ISO one.
+  spec.add_dependency "metanorma-iso", ">= 3.5.74"
 
   spec.add_development_dependency "debug"
   spec.add_development_dependency "guard", "~> 2.14"
