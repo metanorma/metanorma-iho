@@ -1,0 +1,2 @@
+# Offenses grandfathered in per file. Regenerate with:
+#   rubocop --auto-gen-config
