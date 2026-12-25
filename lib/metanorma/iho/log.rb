@@ -19,6 +19,7 @@ module Metanorma
                           "identifier (expected e.g. 158:102)",
                    severity: 2 },
       }.freeze
+      Ractor.make_shareable(IHO_LOG_MESSAGES)
       # rubocop:enable Naming/VariableNumber
 
       def log_messages
