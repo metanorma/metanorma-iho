@@ -22,14 +22,23 @@ module Metanorma
     class << self
       extend Forwardable
 
-      attr_accessor :configuration
+      # The flavor configuration lives on the current Ractor's Context, not
+      # in a module ivar, so a worker Ractor never reads main-Ractor state.
+      def configuration
+        configs = Metanorma::Context.current.fetch(:flavor_configurations) { {} }
+        configs[self] ||= Configuration.new
+      end
+
+      def configuration=(config)
+        configs = Metanorma::Context.current.fetch(:flavor_configurations) { {} }
+        configs[self] = config
+      end
 
       Configuration::CONFIG_ATTRS.each do |attr_name|
-        def_delegator :@configuration, attr_name
+        def_delegator :configuration, attr_name
       end
 
       def configure
-        self.configuration ||= Configuration.new
         yield(configuration)
       end
     end
