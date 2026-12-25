@@ -83,10 +83,10 @@ module IsoDoc
       def images_logo_xpaths
         org = "//bibdata/contributor[role/@type = 'publisher']/organization"
         {
-          logo: "//#{org}/logo[@type = 'full']/image",
-          logo_desc: "//#{org}/logo[@type = 'desc']/image",
-          logo_mark: "//#{org}/logo[@type = 'mark']/image",
-          logo_sign: "//#{org}/logo[@type = 'sign']/image",
+          logo: "#{org}/logo[@type = 'full']/image",
+          logo_desc: "#{org}/logo[@type = 'desc']/image",
+          logo_mark: "#{org}/logo[@type = 'mark']/image",
+          logo_sign: "#{org}/logo[@type = 'sign']/image",
         }
       end
 
