@@ -2,7 +2,7 @@
 
 require "spec_helper"
 
-RSpec.describe "Metanorma::Iho taste data package" do
+RSpec.describe "Metanorma::Iho flavor profile data" do
   let(:data_dir) { File.expand_path("../../../data/iho", __dir__) }
   let(:resolver) { Metanorma::Document::Collection::ProfileResolver.new }
   let(:reference) do
@@ -17,13 +17,14 @@ RSpec.describe "Metanorma::Iho taste data package" do
       defined?(Metanorma::Document::Collection::ProfileResolver)
   end
 
-  it "ships the IHO site and theme profiles as a taste data package" do
+  it "ships the IHO site, theme and pdf profiles as the flavor profile data package" do
     expect(File.file?(File.join(data_dir, "site.yaml"))).to be true
     expect(File.file?(File.join(data_dir, "theme.yaml"))).to be true
     expect(File.file?(File.join(data_dir, "assets", "iho-logo.svg"))).to be true
+    expect(File.file?(File.join(data_dir, "pdf.xsl"))).to be true
   end
 
-  it "resolves the iho taste by name to the site and theme profiles" do
+  it "resolves the iho flavor by name to the site and theme profiles" do
     resolution = resolver.resolve(reference)
 
     expect(resolution.valid?).to be true
