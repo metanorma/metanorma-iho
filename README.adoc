@@ -54,6 +54,12 @@ It is not in the HTML table of contents.
 is not valid keeps its automatic number.
 * The `update-unit` attribute adds the section to the bibliographic data of the
 document as a `hasPart` relation.
+* The numbering is the document's: the flavor table declares the label style
+resolver (`lib/metanorma/iho/label_style.rb`), and every output asks it. An
+S-4 Part document numbers through the S-4 label style, the IHO label style
+extended and superseded by `lib/metanorma/iho/s4_label_style.lml` (its
+specification numbers are taken as complete: "B-401", "A-201.1"). Every other
+IHO document keeps the IHO label style (`lib/metanorma/iho/label_style.lml`).
 
 == Examples
 

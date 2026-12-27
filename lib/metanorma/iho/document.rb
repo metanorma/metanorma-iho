@@ -2,6 +2,7 @@
 
 require "metanorma/standoc"
 require "metanorma/iso/document/models"
+require_relative "label_style"
 module Metanorma
   module Iho
     autoload :Html, File.expand_path("html", __dir__)
@@ -31,6 +32,10 @@ Metanorma::Core::Flavors.register(Metanorma::Core::Flavor.new(
   gem: "metanorma-iho",
   model_root: Metanorma::Iho::Document::Root,
   pubid_module: :"Pubid::Iho",
+  # The label style is the document's, not an output engine's: an S-4
+  # Part document numbers through the S-4 label style, every other IHO
+  # document through the IHO one; every output asks the same resolver.
+  label_style: Metanorma::Iho::LabelStyle::RESOLVER,
   renderers: { html: lambda do |_document, **_options|
     # The IHO subclass carries the flavor registrations (Root/Sections
     # dispatch) and the IHO cover renderer; the base StandardRenderer
