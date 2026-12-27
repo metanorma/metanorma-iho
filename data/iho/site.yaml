@@ -1,0 +1,119 @@
+# IHO site profile — the IHO-branded collection site design (static data):
+# brand, palette, typography, labels, route defaults, metadata/social
+# defaults, search, theme and accessibility. Resolved by the Metanorma
+# document-collection pipeline by name:
+#
+#   profiles:
+#     - name: site-web
+#       kind: site
+#       version: "1"
+#       source: metanorma-taste
+#       options: {taste: iho}
+#
+# Contract: data only; navigation and page order are derived from the
+# collection graph, never declared here. File references resolve relative
+# to this file's directory (data/iho/); the palette and typography mirror
+# theme.yaml, the theme profile that also styles the rendered HTML content.
+
+schema_version: 1
+id: iho
+outputs:
+  - site-spa
+  - site-static
+
+title: IHO S-4
+tagline: Regulations of the IHO for International (INT) Charts and Chart Specifications of the IHO
+description: >-
+  IHO S-4 — the regulations and chart specifications of the International
+  Hydrographic Organization, published as loose-leaf sections per part.
+language: en
+direction: ltr
+
+brand:
+  name: IHO
+  publisher: International Hydrographic Organization
+  url: https://iho.int/
+  home_label: IHO S-4
+  logo:
+    file: assets/iho-logo.svg
+    alt: International Hydrographic Organization
+
+palette:
+  primary: '#05164D'
+  accent: '#00AAA9'
+  accent_deep: '#008887'
+  primary_light: '#eaf5f5'
+  accent_light: '#e0f7f6'
+  warm: '#FEDC5B'
+  warm_light: '#fff9e6'
+  gradient: 'linear-gradient(135deg, #03103a 0%, #05164D 50%, #00AAA9 100%)'
+
+typography:
+  font_body: '"Source Serif 4", "Georgia", serif'
+  font_sans: '"Source Sans 3", "Helvetica Neue", Arial, sans-serif'
+  font_mono: '"Source Code Pro", "Menlo", monospace'
+  font_url: https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=Source+Code+Pro:wght@400;500&display=swap
+
+labels:
+  home: Home
+  documents: Sections
+  all_documents: All sections
+  contents: Contents
+  on_this_page: On this page
+  previous: Previous
+  next: Next
+  search: Search S-4
+  no_results: No results found
+  skip_to_content: Skip to content
+  not_found: Page not found
+
+route_defaults:
+  start_route: index.html
+  index_file: index.html
+  html_extension: html
+  trailing_slash: false
+
+metadata:
+  site_name: IHO S-4
+  locale: en
+  publisher: International Hydrographic Organization
+  keywords:
+    - IHO
+    - S-4
+    - INT charts
+    - chart specifications
+    - hydrography
+  color_scheme: light
+  social:
+    image: assets/iho-logo.svg
+    image_alt: International Hydrographic Organization
+    open_graph_type: website
+    twitter_card: summary
+
+search:
+  enabled: true
+  placeholder: Search S-4
+  shortcut: /
+  minimum_query_length: 2
+  no_results: No results found
+
+theme:
+  name: iho
+  profile: theme.yaml
+  default_mode: light
+  modes:
+    - light
+    - sepia
+    - dark
+    - oled
+
+accessibility:
+  standard: WCAG 2.2 AA
+  skip_link: true
+  landmarks: true
+  focus_visible: true
+  reduced_motion: true
+  minimum_contrast_ratio: 4.5
+
+profiles:
+  theme: theme.yaml
