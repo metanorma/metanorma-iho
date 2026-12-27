@@ -8,13 +8,15 @@ RSpec.describe "Metanorma::Iho flavor profile data" do
   let(:reference) do
     Metanorma::Document::Collection::ProfileReference.new(
       name: "site-web", kind: "site", version: "1",
-      source: "metanorma-taste", options: { "taste" => "iho" }
+      source: "flavor", options: { "flavor" => "iho" }
     )
   end
 
   before do
-    skip "collection profile resolution unavailable" unless
-      defined?(Metanorma::Document::Collection::ProfileResolver)
+    resolver_class = Metanorma::Document::Collection::ProfileResolver
+    unless resolver_class.const_defined?(:FLAVOR_SOURCE)
+      skip "flavor profile resolution unavailable"
+    end
   end
 
   it "ships the IHO site, theme and pdf profiles as the flavor profile data package" do
@@ -39,6 +41,18 @@ RSpec.describe "Metanorma::Iho flavor profile data" do
     expect(resolution.theme_profile.accent).to eq("#00AAA9")
     expect(resolution.theme_profile.font_body).to include("Source Serif 4")
     expect(resolution.theme_profile.source_dir).to eq(data_dir)
+  end
+
+  it "resolves the iho flavor pdf profile to the publication stylesheet" do
+    reference = Metanorma::Document::Collection::ProfileReference.new(
+      name: "print-pdf", kind: "pdf", version: "1",
+      source: "flavor", options: { "flavor" => "iho" }
+    )
+    resolution = resolver.resolve(reference)
+
+    expect(resolution.valid?).to be true
+    expect(resolution.pdf_profile).not_to be_nil
+    expect(resolution.pdf_profile.path).to eq(File.join(data_dir, "pdf.xsl"))
   end
 
   it "carries the IHO logo assets the theme references" do
