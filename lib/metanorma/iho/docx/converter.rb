@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module IsoDoc
+module Metanorma
   module Iho
     module Docx
       # The :doc and :docx outputs: a .docx file from presentation XML.

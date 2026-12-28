@@ -1,18 +1,19 @@
 # frozen_string_literal: true
 
-require "isodoc/iso/docx"
-require_relative "../init"
+require "metanorma/iso/docx"
+require "metanorma/iso/document"
+require_relative "../../../isodoc/iho/init"
 require_relative "cover"
 require_relative "layout"
 require_relative "renderers"
 require_relative "styles"
 
-module IsoDoc
+module Metanorma
   module Iho
     module Docx
       # ISO's model, walker and block renderers with the IHO cover, page
       # furniture and styles; no ISO template, middle title or custom parts.
-      class Adapter < IsoDoc::Iso::Docx::Adapter
+      class Adapter < Metanorma::Iso::Docx::Adapter
         # The compiler runs :doc and :docx on separate threads, and both
         # write the same file.
         SAVE_LOCK = Mutex.new
@@ -62,7 +63,7 @@ module IsoDoc
         def prepare(xml, output)
           # IsoDoc fills missing options with its own default fonts.
           # The host owns the logo tempfiles, so keep it until saved.
-          @host = XrefHost.new(@options.dup)
+          @host = IsoDoc::Iho::XrefHost.new(@options.dup)
           source, = @host.convert_init(xml, output, true)
           metadata = @host.info(source, nil)
           @layout = Layout.new(metadata, @host.labels)
