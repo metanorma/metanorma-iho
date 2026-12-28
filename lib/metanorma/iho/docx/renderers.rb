@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
-module IsoDoc
+module Metanorma
   module Iho
     module Docx
       # The statements keep every block, quotes included: the ISO cover
       # renderer reads paragraphs and tables only.
-      class BoilerplateRenderer < IsoDoc::Iso::Docx::BoilerplateRenderer
+      class BoilerplateRenderer < Metanorma::Iso::Docx::BoilerplateRenderer
         BLOCKS = %i[paragraphs tables quote_blocks unordered_lists
                     ordered_lists notes].freeze
         DISPATCHED = [
@@ -95,7 +95,7 @@ module IsoDoc
 
       # Each preface section opens a page. A complete clause is dispatched,
       # so its heading survives (ISO walks only its children).
-      class PrefaceRenderer < IsoDoc::Iso::Docx::PrefaceRenderer
+      class PrefaceRenderer < Metanorma::Iso::Docx::PrefaceRenderer
         include PrefaceOrder
 
         def render(preface, doc)
@@ -118,7 +118,7 @@ module IsoDoc
 
       # The contents list stops at the document's heading level, and keeps
       # the annex and preface subclauses (ISO lists their titles only).
-      class TocBuilder < IsoDoc::Iso::Docx::TocBuilder
+      class TocBuilder < Metanorma::Iso::Docx::TocBuilder
         include PrefaceOrder
 
         def initialize(resolver, inline_renderer, context, levels)
@@ -154,7 +154,7 @@ module IsoDoc
       end
 
       # A landscape section break already starts the next annex's page.
-      class AnnexRenderer < IsoDoc::Iso::Docx::Renderers::AnnexRenderer
+      class AnnexRenderer < Metanorma::Iso::Docx::Renderers::AnnexRenderer
         def around_section(_section, doc, &)
           doc.page_break unless after_section_break?(doc)
           @context.section_depth += 1
@@ -174,7 +174,7 @@ module IsoDoc
 
       # Word styles carry the IHO admonition look; no ISO box paragraphs.
       class AdmonitionRenderer <
-            IsoDoc::Iso::Docx::Renderers::AdmonitionRenderer
+            Metanorma::Iso::Docx::Renderers::AdmonitionRenderer
         def render(admonition, doc)
           render_title(admonition, doc)
           render_body(admonition, doc)
@@ -183,8 +183,8 @@ module IsoDoc
 
       # A figure drawn in words keeps its paragraphs, and a note of several
       # blocks keeps them all (ISO writes neither).
-      class FigureRenderer < IsoDoc::Iso::Docx::Renderers::FigureRenderer
-        include IsoDoc::Iso::Docx::Renderers::NoteContent
+      class FigureRenderer < Metanorma::Iso::Docx::Renderers::FigureRenderer
+        include Metanorma::Iso::Docx::Renderers::NoteContent
 
         private
 
@@ -210,7 +210,7 @@ module IsoDoc
       end
 
       # iho.scss: a 2pt frame and 1pt rules.
-      class TableRenderer < IsoDoc::Iso::Docx::Renderers::TableRenderer
+      class TableRenderer < Metanorma::Iso::Docx::Renderers::TableRenderer
         private
 
         def ensure_table_borders(table_model)
@@ -227,7 +227,7 @@ module IsoDoc
       end
 
       # Images scale down to the IHO text width, narrower than ISO's.
-      class ImageRenderer < IsoDoc::Iso::Docx::Renderers::ImageRenderer
+      class ImageRenderer < Metanorma::Iso::Docx::Renderers::ImageRenderer
         private
 
         def scale_to_fit(emu_width, emu_height)

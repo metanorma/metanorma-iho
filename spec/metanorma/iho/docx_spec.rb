@@ -4,7 +4,7 @@ require "spec_helper"
 require "tmpdir"
 require "zip"
 
-RSpec.describe IsoDoc::Iho::Docx::Converter do
+RSpec.describe Metanorma::Iho::Docx::Converter do
   # Any bytes do: the adapter embeds the metafile without reading it.
   def emf_logo(type)
     <<~XML

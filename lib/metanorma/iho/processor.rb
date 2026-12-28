@@ -40,7 +40,7 @@ module Metanorma
                   fonts: fonts.empty? ? nil : fonts
           ).convert(inname, isodoc_node, nil, outname)
         when :doc, :docx
-          IsoDoc::Iho::Docx::Converter.new(options)
+          Metanorma::Iho::Docx::Converter.new(options)
             .convert(inname, isodoc_node, nil, outname)
         when :pdf
           IsoDoc::Iho::PdfConvert.new(options)

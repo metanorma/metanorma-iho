@@ -1,11 +1,13 @@
 # frozen_string_literal: true
 
+require "relaton/iho"
+
 module Metanorma
   module Iho::Document
     class Root < Lutaml::Model::Serializable
       include Metanorma::Standoc::Document::RootAttributes
 
-      attribute :bibdata, Metadata::IhoBibliographicItem
+      attribute :bibdata, ::Relaton::Iho::Bibdata
       attribute :preface,
                 Metanorma::Standoc::Document::Sections::Preface
       attribute :sections,

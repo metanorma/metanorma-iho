@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module IsoDoc
+module Metanorma
   module Iho
     module Docx
       # The paragraph and character styles of wordstyle.scss and iho.scss.

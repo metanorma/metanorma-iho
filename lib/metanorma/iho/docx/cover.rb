@@ -3,7 +3,7 @@
 require "base64"
 require "tempfile"
 
-module IsoDoc
+module Metanorma
   module Iho
     module Docx
       # word_iho_titlepage.html: the cover's text boxes and logos, laid out

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module IsoDoc
+module Metanorma
   module Iho
     module Docx
       # Page geometry and running furniture (iho.scss and header.html),
