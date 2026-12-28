@@ -11,7 +11,7 @@ gem "pubid", "~> 2.0"
 # metanorma/mxg (MXG-STACK.md). Nothing is released for it.
 gem "metanorma", github: "metanorma/metanorma", branch: "feat/mxg-stack"
 gem "metanorma-iso", github: "metanorma/metanorma-iso",
-    branch: "feat/ceradoc-metadata-front-end"
+    branch: "feat/mxg-stack"
 gem "metanorma-plugin-lutaml", github: "metanorma/metanorma-plugin-lutaml", branch: "main"
 
 # kaleidl loads the LADL label-style profile carried as data under lib/
