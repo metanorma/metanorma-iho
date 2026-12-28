@@ -5,7 +5,13 @@ gemspec
 
 # canonical line: relaton 3 finals over the α engine line
 gem "pubid", "~> 2.0"
-gem "metanorma-iso", github: "metanorma/metanorma-iso", branch: "main"
+
+# The mxg stack: the metanorma gems this branch works with are carried as
+# one PR per repository, cross-linked — the set is listed in
+# metanorma/mxg (MXG-STACK.md). Nothing is released for it.
+gem "metanorma", github: "metanorma/metanorma", branch: "feat/mxg-stack"
+gem "metanorma-iso", github: "metanorma/metanorma-iso",
+    branch: "feat/ceradoc-metadata-front-end"
 gem "metanorma-plugin-lutaml", github: "metanorma/metanorma-plugin-lutaml", branch: "main"
 
 # kaleidl loads the LADL label-style profile carried as data under lib/
