@@ -11,7 +11,6 @@ end
 
 module Metanorma
   module Iho::Document
-    autoload :Metadata, "metanorma/iho/document/metadata"
     autoload :Root, "metanorma/iho/document/root"
   end
 end

@@ -114,19 +114,15 @@ module Metanorma
         def iho_stage(bibdata)
           st = bibdata.respond_to?(:status) ? bibdata.status : nil
           stage = st.respond_to?(:stage) ? st.stage : nil
-          # status.stage is an Array of StageElement (mixed-content):
-          # stringifying the array inspects model objects and can hit
-          # self-referential structures — extract the text value.
           element = Array(stage).first
-          return nil unless element.respond_to?(:value)
+          return nil unless element.respond_to?(:content)
 
-          text = Array(element.value).join.strip
+          text = element.content.to_s.strip
           return nil if text.empty?
 
           label = text.split("-").map(&:capitalize).join(" ")
-          abbr = element.respond_to?(:abbreviation) ? element.abbreviation : nil
-          abbr = Array(abbr).filter_map { |a| a.respond_to?(:value) ? Array(a.value).join.strip : nil }.first
-          abbr && !abbr.empty? ? "#{label} (#{abbr})" : label
+          abbr = element.respond_to?(:abbreviation) ? element.abbreviation.to_s.strip : ""
+          abbr.empty? ? label : "#{label} (#{abbr})"
         end
 
         # The cover identity strapline follows the document's publisher:
@@ -142,7 +138,7 @@ module Metanorma
             next unless org.respond_to?(:abbreviation)
 
             a = org.abbreviation
-            a.is_a?(String) ? a : nil
+            a.is_a?(String) ? a : (a.respond_to?(:content) ? a.content.to_s : nil)
           end.first
           abbr.nil? || abbr.empty? ? "IHO" : abbr
         end
@@ -154,35 +150,28 @@ module Metanorma
 
           year = entry.respond_to?(:from) ? entry.from : nil
           year = nil unless year.is_a?(String)
-          owner_name = nil
-          owner = entry.respond_to?(:owner) ? Array(entry.owner).first : nil
-          if owner.respond_to?(:content) && owner.content.is_a?(String)
-            owner_name = owner.content
-          elsif owner.respond_to?(:name)
-            names = owner.name
-            owner_name = names.is_a?(Array) ? names.filter_map do |n|
-              n.respond_to?(:content) && n.content.is_a?(String) ? n.content : nil
-            end.first : (names.is_a?(String) ? names : nil)
-          end
+          owner_name = iho_owner_name(entry.respond_to?(:owner) ? Array(entry.owner).first : nil)
           return nil unless owner_name
 
           year ? "© #{year} #{owner_name}" : owner_name
         end
+
+        # The copyright owner is a contribution info whose organization
+        # carries the name (one localized string per language).
+        def iho_owner_name(owner)
+          return nil unless owner
+
+          org = owner.respond_to?(:organization) ? Array(owner.organization).first : nil
+          names = org.respond_to?(:name) ? Array(org.name) : []
+          name = names.filter_map do |n|
+            n.respond_to?(:content) && n.content.is_a?(String) ? n.content : nil
+          end.first
+          return name if name
+
+          owner.respond_to?(:content) && owner.content.is_a?(String) ? owner.content : nil
+        end
         register_render "Metanorma::Standoc::Document::Sections::Sections",
                         :render_sections
-
-        # IHO bibdata carries a structured IsoLocalizedTitle, which the
-        # harness's generic title extraction does not decompose.
-        def extract_display_title(bibdata)
-          title = super
-          return title unless title.nil? || title.to_s.empty?
-
-          localized = bibdata.respond_to?(:title) ? bibdata.title : nil
-          return title unless localized.is_a?(Metanorma::Iso::Document::Metadata::IsoLocalizedTitle)
-
-          text = localized.to_s
-          text && !text.empty? ? text : title
-        end
 
         def render_sections(sections, **_opts)
           children = collect_ordered_children(sections)

@@ -46,8 +46,8 @@ module Metanorma
           bibdata = document.bibdata
           return false unless bibdata.docnumber.to_s == Cleanup::S4_DOCNUMBER
 
-          Array(bibdata.doc_identifier).any? do |identifier|
-            s4_part_identifier?(identifier.value)
+          Array(bibdata.docidentifier).any? do |identifier|
+            s4_part_identifier?(identifier.content)
           end
         end
 
