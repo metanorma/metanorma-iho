@@ -11,6 +11,7 @@ end
 
 module Metanorma
   module Iho::Document
+    autoload :Builder, "metanorma/iho/document/builder"
     autoload :Root, "metanorma/iho/document/root"
   end
 end
