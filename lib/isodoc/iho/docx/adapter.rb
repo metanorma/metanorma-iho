@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "isodoc/iso/docx"
+require "moxml"
 require_relative "../init"
 require_relative "cover"
 require_relative "layout"
@@ -47,7 +48,7 @@ module IsoDoc
         # <semx> rendered. ISO leaves the first one in, which prints a
         # reference with its own text twice.
         def drop_presented_references(xml)
-          document = Nokogiri::XML(xml, &:huge)
+          document = Moxml.new.parse(xml, strict: false)
           document.xpath("//*[local-name() = 'semx'][@source]").each do |semx|
             next unless REFERENCES.include?(semx["element"])
 

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "base64"
+require "moxml"
 require "tempfile"
 
 module IsoDoc
@@ -214,7 +215,8 @@ module IsoDoc
 
         def plain(markup)
           text = markup.to_s.gsub(%r{<br\b[^>]*>}, "\n")
-          Nokogiri::XML.fragment(text).text.strip
+          context = Moxml.new { |c| c.strict_parsing = false }
+          Moxml::DocumentFragment.parse(text, context).text.strip
         end
 
         def outline(cell, color, eighths, sides = %i[top bottom left right])
