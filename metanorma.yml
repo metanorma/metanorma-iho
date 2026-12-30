@@ -5,9 +5,9 @@ document_namespace: https://www.metanorma.org/ns/iho
 xml_root_tag: 'iho-standard'
 validate_rng_file: lib/metanorma/iho/iho.rng
 i18nyaml:
-  en: lib/isodoc/iho/i18n-en.yaml
-  fr: lib/isodoc/iho/i18n-fr.yaml
-  es: lib/isodoc/iho/i18n-es.yaml
+  en: data/iho/i18n/i18n-en.yaml
+  fr: data/iho/i18n/i18n-fr.yaml
+  es: data/iho/i18n/i18n-es.yaml
 committees:
   - code: hssc
     full_name: Hydrographic Services and Standards Committee
@@ -62,9 +62,9 @@ html_monospacefont: '"Fira Code",Menlo,Monaco,Consolas,"Liberation Mono","Courie
 html_normalfontsize: "15px"
 html_footnotefontsize: "0.9em"
 boilerplate:
-  en: lib/metanorma/iho/boilerplate.adoc
-  fr: lib/metanorma/iho/boilerplate-fr.adoc
-  es: lib/metanorma/iho/boilerplate-es.adoc
+  en: data/iho/boilerplate/boilerplate.adoc
+  fr: data/iho/boilerplate/boilerplate-fr.adoc
+  es: data/iho/boilerplate/boilerplate-es.adoc
 webfont:
   - "https://fonts.googleapis.com/css2?family=Fira+Code&display=swap"
 pdf_stylesheet: lib/isodoc/iho/iho.specification.xsl

@@ -1,0 +1,12 @@
+# IHO label-style selection (mxg #21): the selection rule is package data.
+# An S-4 Part document (document number 4 whose document identifier carries
+# a part) numbers through the S-4 label style, the composition overlay over
+# the IHO label style (see ladl/s4_label_style.lml: extends: iho); every
+# other IHO document follows the IHO label style.
+schema_version: "1"
+default: iho
+rules:
+  - style: s4
+    match:
+      docnumber: "4"
+      identifier_part: true

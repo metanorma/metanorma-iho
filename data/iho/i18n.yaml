@@ -1,0 +1,12 @@
+# IHO i18n locale index (mxg #21): the flavor's i18n strings are package
+# data. Locale file paths resolve relative to the package root (data/iho/);
+# an unknown locale falls back to default_locale.
+schema_version: "1"
+default_locale: en
+locales:
+  - locale: en
+    path: i18n/i18n-en.yaml
+  - locale: es
+    path: i18n/i18n-es.yaml
+  - locale: fr
+    path: i18n/i18n-fr.yaml

@@ -131,8 +131,14 @@ module Metanorma
       attr_accessor :source_path
 
       class << self
+        # The package presentation profile (data/iho/presentation/site.yaml,
+        # mxg #34) is the flavor's profile home; the legacy
+        # themes/iho/site.yaml is the fallback while the package migrates.
         def default_path
-          File.expand_path("themes/iho/site.yaml", __dir__)
+          package = File.join(gem_root, "data", "iho", "presentation",
+                              "site.yaml")
+          File.file?(package) ? package :
+            File.expand_path("themes/iho/site.yaml", __dir__)
         end
 
         def gem_root

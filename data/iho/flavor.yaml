@@ -1,0 +1,55 @@
+# IHO flavor package manifest — the v1 package entry point (mxg #32).
+#
+# The IHO data package: the site and theme profiles, the publication PDF
+# specification stylesheet, the publisher assets, the label-style profiles
+# and selection rule, the i18n locale tables and the normative boilerplate.
+# Navigation and page order are never declared here — they are derived from
+# the collection graph. Declaration paths resolve relative to this
+# directory.
+#
+# Label-style selection is declared in ladl/selection.yaml (mxg #21): the
+# S-4 label style is the composition overlay over the IHO base style
+# (extends: iho). The Ruby shims read the same package data while the
+# legacy lib/ sources remain as fallbacks.
+schema_version: "1"
+id: iho
+version: "1.0.0"
+name: IHO
+authors:
+  - International Hydrographic Organization
+license: BSD-2-Clause
+lifecycle: active
+capabilities:
+  - site
+  - theme
+  - pdf
+  - labels
+  - i18n
+  - boilerplate
+  - branding
+branding:
+  name: International Hydrographic Organization
+  abbreviation: IHO
+  logo: outputs/theme/assets/iho-logo.svg
+declarations:
+  site: site.yaml
+  presentation: presentation/site.yaml
+  theme: outputs/theme/theme.yaml
+  pdf: pdf.xsl
+  assets: outputs/theme/assets
+  ladl: ladl
+  label_selection: ladl/selection.yaml
+  i18n: i18n.yaml
+  boilerplate: boilerplate
+  labels:
+    - name: iho
+      path: ladl/label_style.lml
+    - name: s4
+      path: ladl/s4_label_style.lml
+      extends: iho
+provenance:
+  source: metanorma-iho
+  gem: metanorma-iho
+  version: "1.4.24"
+  repository: https://github.com/metanorma/metanorma-iho
+  path: data/iho

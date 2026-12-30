@@ -4,18 +4,19 @@ require "spec_helper"
 require "metanorma/iho/html"
 require_relative "../../../support/shared_examples/theme_logo_contract"
 
-# The flavor theme home (metanorma-iho#616): the iho theme lives in this
-# gem at lib/metanorma/iho/themes/iho/, carries the publisher marks as
-# logo records, and is the theme the renderer loads at render time.
+# The flavor theme home: the iho theme lives in the flavor package at
+# data/iho/outputs/theme/ (mxg #34; the legacy lib/metanorma/iho/themes/iho/
+# copy is the fallback), carries the publisher marks as logo records, and is
+# the theme the renderer loads at render time.
 RSpec.describe Metanorma::Iho::Html::Renderer do
-  let(:themes_dir) do
-    File.expand_path("../../../../lib/metanorma/iho/themes", __dir__)
+  let(:package_theme_dir) do
+    File.expand_path("../../../../data/iho/outputs/theme", __dir__)
   end
   let(:theme_dir) { Metanorma::Iho::Html::THEME_DIR }
   let(:theme) { Metanorma::Html::Theme.from_theme_dir(theme_dir) }
 
-  it "points THEME_DIR at this gem's themes/iho copy" do
-    expect(theme_dir).to eq(File.join(themes_dir, "iho"))
+  it "points THEME_DIR at the flavor package theme bundle" do
+    expect(theme_dir).to eq(package_theme_dir)
   end
 
   it "carries the theme.yaml of the full theme dir" do

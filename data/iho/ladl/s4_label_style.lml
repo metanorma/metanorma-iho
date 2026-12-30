@@ -1,0 +1,103 @@
+// S-4 Part label style: the numbering of the IHO S-4 Part documents
+// (Edition 4.10.0, Parts A, B and C).
+//
+// S-4 assigns its own section and specification numbers, and they are
+// permanent (metanorma-iho#657): the flavor moves an authored heading
+// number to the number attribute of the clause, where the numbering
+// engine reads it. LADL profiles do not inherit, so this file is the
+// overlay the flavor composes over the IHO label style
+// (lib/metanorma/iho/label_style.rb: { extends: label_style.lml,
+// overrides: this file }): its instances supersede the base's by name,
+// and everything else — assets, annexes, notes, examples, formulas,
+// lists — is inherited from label_style.lml. Keep the base references
+// here in step with label_style.lml.
+//
+// Evidence: S-4 Edition 4.10.0, contents pages and body:
+//
+// * Sections print "Section 200 - Chart Framework"; a cross-reference
+//   prints "Section 200" ({clause} is "Section" in the IHO vocabulary).
+// * A specification and its sub-clauses print their authored number
+//   alone: "B-401", "B-353.4", "A-204.8", with the "(I)" suffix of
+//   international-chart-only specifications (B-521(I)). A
+//   cross-reference prints the same number: no "Clause" word, no parent
+//   prefix — the number is already complete, and it never advances the
+//   clause counter (isodoc/iho/xref.rb Counter#increment).
+// * Tables and figures count within the Section whatever clause holds
+//   them: "Table 400-1", "Figure 200-1" (isodoc/iho/xref.rb
+//   middle_section_asset_names, hiersep "-").
+// * Reserved numbers are ordinary authored numbers: "B-170 Not
+//   currently used".
+// * Annexes keep the IHO lettered form. Part C transcribes its
+//   "Appendix A" as a titled section; the Annex/Appendix switch by
+//   obligation stays an engine gap (see label_style.lml).
+
+// The label style of S-4 Part documents. The base's labellers,
+// sequences, templates and contexts are inherited under its own (the
+// composition keeps the base's reference lists).
+instance S4LabelStyle < LabelStyle {
+  name = "S-4 Label Style"
+  definition {
+    The S-4 label style is the IHO label style with the specification
+    numbers of S-4 Part documents taken as complete: a specification
+    (B-401) and its sub-clauses (B-401.1) print their IHO-assigned
+    number alone, and tables and figures count within the Section.
+
+    Sections, tables, figures, annexes, notes, examples, formulas and
+    lists follow the IHO label style (label_style.lml).
+
+    The label style is the document's: the flavor table declares the
+    resolver (lib/metanorma/iho/label_style.rb) — an S-4 Part document
+    numbers through this style, every other IHO document through the
+    IHO label style.
+  }
+
+  // EXTRACTION GAPS (engine/profile support needed):
+  // * IHO annexes switch between "Annex" and "Appendix" (xref annexlbl, obligation-driven) — same obligation-condition gap as ITU
+}
+
+// Clause templates: the clause of an S-4 Part document is a Section
+// ("Section 200"), numbered by IHO.
+instance ClauseLabelTemplate < LabelTemplate {
+  pattern = "{clause} %n"
+  definition "Template for local Section references"
+}
+
+instance ClauseGlobalLabelTemplate < LabelTemplate {
+  pattern = "{clause} %n"
+  definition "Template for global Section references"
+}
+
+instance ClauseLabeller < Labeller {
+  id = "clause_labeller"
+  sequence = DecimalNumericSequence
+  context = DocumentContext
+  type = "clause"
+  template = ClauseLabelTemplate
+  global_template = ClauseGlobalLabelTemplate
+  definition "Labeller for the Sections of the document"
+}
+
+// Subclause templates: a specification (B-401) and its sub-clauses
+// (B-401.1) carry their complete IHO number on the clause, so the label
+// is that number alone. The same labeller serves a sub-clause of a
+// specification (A-201.1 under A-201): its number is complete too.
+instance SubclauseLabelTemplate < LabelTemplate {
+  pattern = "%n"
+  definition "Template for local references to a specification or its sub-clause: the authored number alone"
+}
+
+instance SubclauseGlobalLabelTemplate < LabelTemplate {
+  pattern = "%n"
+  definition "Template for global references to a specification or its sub-clause: the authored number alone"
+}
+
+instance SubclauseLabeller < Labeller {
+  id = "subclause_labeller"
+  sequence = DecimalNumericSequence
+  context = ClauseContext
+  parent = ClauseLabeller
+  type = "subclause"
+  template = SubclauseLabelTemplate
+  global_template = SubclauseGlobalLabelTemplate
+  definition "Labeller for the specifications of a Section and their sub-clauses"
+}

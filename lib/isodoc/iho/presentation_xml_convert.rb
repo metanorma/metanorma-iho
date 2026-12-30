@@ -5,9 +5,14 @@ require "metanorma-generic"
 module IsoDoc
   module Iho
     # The canonical theme home carrying the flavor's publisher marks:
-    # lib/metanorma/iho/themes/iho/assets/ (metanorma-iho#616).
-    LOGO_DIR = File.expand_path("../../metanorma/iho/themes/iho/assets",
-                                __dir__).freeze
+    # the flavor package's data/iho/outputs/theme/assets/ (mxg #34/#58),
+    # with lib/metanorma/iho/themes/iho/assets/ as the legacy fallback.
+    PACKAGE_LOGO_DIR =
+      File.expand_path("../../../data/iho/outputs/theme/assets", __dir__).freeze
+    LEGACY_LOGO_DIR =
+      File.expand_path("../../metanorma/iho/themes/iho/assets", __dir__).freeze
+    LOGO_DIR = (File.directory?(PACKAGE_LOGO_DIR) ?
+      PACKAGE_LOGO_DIR : LEGACY_LOGO_DIR).freeze
 
     class PresentationXMLConvert < IsoDoc::Generic::PresentationXMLConvert
       def initialize(options)

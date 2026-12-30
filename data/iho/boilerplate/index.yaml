@@ -1,0 +1,13 @@
+# IHO boilerplate locale index (mxg #21): the normative boilerplate files
+# (copyright, license, feedback statements) are package data. File paths
+# resolve relative to the package root (data/iho/); an unknown document
+# language falls back to default_locale.
+schema_version: "1"
+default_locale: en
+locales:
+  - locale: en
+    path: boilerplate/boilerplate.adoc
+  - locale: es
+    path: boilerplate/boilerplate-es.adoc
+  - locale: fr
+    path: boilerplate/boilerplate-fr.adoc

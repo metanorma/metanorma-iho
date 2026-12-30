@@ -9,7 +9,13 @@ module Metanorma
     # keys and unknown locales fall back to English so every view has a
     # complete label vocabulary without duplicating strings in code.
     module LocaleLabels
-      I18N_DIR = File.expand_path("../../isodoc/iho", __dir__).freeze
+      # The flavor package's i18n locale tables (data/iho/i18n, mxg #21),
+      # with the legacy lib/isodoc/iho tables as the migration fallback.
+      PACKAGE_I18N_DIR =
+        File.expand_path("../../../data/iho/i18n", __dir__).freeze
+      LEGACY_I18N_DIR = File.expand_path("../../isodoc/iho", __dir__).freeze
+      I18N_DIR = File.directory?(PACKAGE_I18N_DIR) ?
+        PACKAGE_I18N_DIR : LEGACY_I18N_DIR
 
       module_function
 
