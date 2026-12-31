@@ -15,7 +15,7 @@ require "metanorma-core"
 require "canon"
 
 Canon::Config.instance.profile = :metanorma
-require "isodoc/spec_helpers/canon_html_input_guard"
+require "metanorma/spec_helpers/canon_html_input_guard"
 
 RSpec.configure do |config|
   # Enable flags like --only-failures and --next-failure

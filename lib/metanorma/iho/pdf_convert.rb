@@ -1,4 +1,4 @@
-require "isodoc"
+require "metanorma/output"
 require "metanorma-generic"
 require_relative "presentation/base_convert"
 require_relative "presentation/init"

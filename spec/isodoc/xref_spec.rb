@@ -1,6 +1,6 @@
 require "spec_helper"
 
-RSpec.describe IsoDoc do
+RSpec.describe Metanorma::Presentation do
   it "cross-references notes" do
     input = <<~INPUT
           <iso-standard xmlns="http://riboseinc.com/isoxml">
@@ -2521,7 +2521,7 @@ RSpec.describe IsoDoc do
   end
 end
 
-RSpec.describe IsoDoc do
+RSpec.describe Metanorma::Presentation do
   # Flavors may declare several normative-reference titles (IALA:
   # "References", "Further reading"), so multiple
   # //bibliography/references[@normative='true'] elements arise. Only the
