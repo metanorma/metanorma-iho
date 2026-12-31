@@ -52,7 +52,7 @@ module Metanorma
       end
 
       def presentation_xml_converter(node)
-        IsoDoc::Iho::PresentationXMLConvert
+        Metanorma::Iho::Presentation::XMLConvert
           .new(html_extract_attributes(node)
           .merge(output_formats: ::Metanorma::Iho::Processor.new.output_formats))
       end
@@ -71,7 +71,7 @@ module Metanorma
 
       def pdf_converter(node)
         node.attr("no-pdf") and return nil
-        IsoDoc::Iho::PdfConvert.new(pdf_extract_attributes(node))
+        Metanorma::Iho::PdfConvert.new(pdf_extract_attributes(node))
       end
 
       def doc_converter(node)

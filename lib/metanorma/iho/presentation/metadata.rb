@@ -1,10 +1,12 @@
-require "isodoc"
+require "metanorma/presentation"
+require "metanorma/generic/metadata"
 
-module IsoDoc
+module Metanorma
   module Iho
-    class Metadata < IsoDoc::Generic::Metadata
+    module Presentation
+      class Metadata < Metanorma::Generic::Metadata
       class << self
-        include ::IsoDoc::ClassUtils
+        include ::Metanorma::Presentation::ClassUtils
       end
 
       def initialize(lang, script, locale, i18n, fonts_options = {})
@@ -101,7 +103,8 @@ module IsoDoc
         end
       end
 
-      include ::IsoDoc::PresentationFunction::Utils
+      include ::Metanorma::Presentation::PresentationFunction::Utils
+    end
     end
   end
 end

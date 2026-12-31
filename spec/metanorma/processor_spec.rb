@@ -32,7 +32,7 @@ RSpec.describe Metanorma::Iho::Processor do
         Dir.mktmpdir do |dir|
           inname = File.join(dir, "in.presentation.xml")
           input = "#{ASCIIDOC_BLANK_HDR}\n== Scope\n\nSome text.\n"
-          xml = IsoDoc::Iho::PresentationXMLConvert.new({})
+          xml = Metanorma::Iho::Presentation::XMLConvert.new({})
             .convert("in", processor.input_to_isodoc(input, nil), true)
           File.write(inname, xml)
           out = File.join(dir, "out.#{processor.output_formats[format]}")

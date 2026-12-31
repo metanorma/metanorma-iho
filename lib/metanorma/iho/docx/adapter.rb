@@ -2,7 +2,7 @@
 
 require "metanorma/iso/docx"
 require "metanorma/iso/document"
-require_relative "../../../isodoc/iho/init"
+require_relative "../presentation/init"
 require_relative "cover"
 require_relative "layout"
 require_relative "renderers"
@@ -63,7 +63,7 @@ module Metanorma
         def prepare(xml, output)
           # IsoDoc fills missing options with its own default fonts.
           # The host owns the logo tempfiles, so keep it until saved.
-          @host = IsoDoc::Iho::XrefHost.new(@options.dup)
+          @host = Metanorma::Iho::Presentation::XrefHost.new(@options.dup)
           source, = @host.convert_init(xml, output, true)
           metadata = @host.info(source, nil)
           @layout = Layout.new(metadata, @host.labels)

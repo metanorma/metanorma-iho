@@ -165,11 +165,11 @@ RSpec.describe Metanorma::Iho do
       </metanorma>
     XML
 
-    fr = IsoDoc::Iho::Metadata.new("fr", "Latn", nil,
+    fr = Metanorma::Iho::Presentation::Metadata.new("fr", "Latn", nil,
                                    Metanorma::I18n.new("fr", "Latn"))
-    en = IsoDoc::Iho::Metadata.new("en", "Latn", nil,
+    en = Metanorma::Iho::Presentation::Metadata.new("en", "Latn", nil,
                                    Metanorma::I18n.new("en", "Latn"))
-    es = IsoDoc::Iho::Metadata.new("es", "Latn", nil,
+    es = Metanorma::Iho::Presentation::Metadata.new("es", "Latn", nil,
                                    Metanorma::I18n.new("es", "Latn"))
 
     expect(fr.localized_title(xml, "main").text).to eq("Titre français")
@@ -181,7 +181,7 @@ RSpec.describe Metanorma::Iho do
 
   it "renders the document locale's edition label on the cover" do
     xml = compile("fr", attrs, body: section_body)
-    pres = IsoDoc::Iho::PresentationXMLConvert.new({})
+    pres = Metanorma::Iho::Presentation::XMLConvert.new({})
       .convert("test", xml, true)
     doc = Metanorma::Iho::Document::Root.from_xml(pres)
     html = Metanorma::Html::Generator.generate(doc)

@@ -88,9 +88,9 @@ RSpec.describe "IHO flavor package data" do
   end
 
   it "embeds the publisher marks from the package in presentation XML" do
-    expect(IsoDoc::Iho::LOGO_DIR)
+    expect(Metanorma::Iho::Presentation::LOGO_DIR)
       .to eq(File.join(package_dir, "outputs", "theme", "assets"))
-    expect(File.file?(File.join(IsoDoc::Iho::LOGO_DIR,
+    expect(File.file?(File.join(Metanorma::Iho::Presentation::LOGO_DIR,
                                "iho-logo_iho-tile-sign.svg"))).to be(true)
   end
 

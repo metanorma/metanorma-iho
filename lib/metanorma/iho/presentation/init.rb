@@ -1,12 +1,13 @@
-require "isodoc"
-require "isodoc/generic/init"
+require "metanorma/presentation"
+require "metanorma/generic/init"
 require_relative "base_convert"
 require_relative "metadata"
 require_relative "xref"
 
-module IsoDoc
+module Metanorma
   module Iho
-    module Init
+    module Presentation
+      module Init
       def metadata_init(lang, script, locale, labels)
         @meta = Metadata.new(lang, script, locale, labels)
       end
@@ -33,7 +34,7 @@ module IsoDoc
       end
 
       def bibrenderer(options = {})
-        require_relative "../../metanorma/iho/citation_style"
+        require_relative "../citation_style"
 
         Metanorma::Iho::CitationStyle.new(options
           .merge(language: @lang, script: @script, i18nhash: @i18n.get))
@@ -46,13 +47,14 @@ module IsoDoc
     end
 
     # Xref host: the flavor's converter behaviour without an output format.
-    class XrefHost < IsoDoc::Generic::XrefHost
+    class XrefHost < Metanorma::Generic::XrefHost
       include BaseConvert
       include Init
 
       def labels
         @meta.labels
       end
+    end
     end
   end
 end

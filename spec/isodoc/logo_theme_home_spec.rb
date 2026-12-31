@@ -7,7 +7,7 @@ require "metanorma/iho/html"
 # from the canonical theme home (metanorma-iho#616): the presentation
 # XML bibdata embeds the language-keyed SVG bodies of
 # lib/metanorma/iho/themes/iho/assets/.
-RSpec.describe IsoDoc::Iho do
+RSpec.describe Metanorma::Iho do
   # The legacy isodoc cover pipeline reads the flavor's publisher marks
   # from the canonical theme home (metanorma-iho#616): the presentation
   # XML bibdata embeds the language-keyed SVG bodies of
@@ -43,7 +43,7 @@ RSpec.describe IsoDoc::Iho do
   end
 
   def pres_xml
-    IsoDoc::Iho::PresentationXMLConvert.new({})
+    Metanorma::Iho::Presentation::XMLConvert.new({})
       .convert("test", xml, true)
   end
 
@@ -85,8 +85,8 @@ RSpec.describe IsoDoc::Iho do
     end
   end
 
-  it "resolves IsoDoc::Iho::LOGO_DIR to the theme home assets" do
-    expect(IsoDoc::Iho::LOGO_DIR).to eq(theme_assets)
-    expect(File.directory?(IsoDoc::Iho::LOGO_DIR)).to be(true)
+  it "resolves Metanorma::Iho::Presentation::LOGO_DIR to the theme home assets" do
+    expect(Metanorma::Iho::Presentation::LOGO_DIR).to eq(theme_assets)
+    expect(File.directory?(Metanorma::Iho::Presentation::LOGO_DIR)).to be(true)
   end
 end

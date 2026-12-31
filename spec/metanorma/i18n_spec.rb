@@ -5,7 +5,7 @@ require "spec_helper"
 # boilerplate by document language.
 RSpec.describe "IHO French and Spanish i18n" do
   def labels(lang)
-    conv = IsoDoc::Iho::PresentationXMLConvert.new({})
+    conv = Metanorma::Iho::Presentation::XMLConvert.new({})
     conv.i18n_init(lang, "Latn", nil)
     conv.i18n.get
   end

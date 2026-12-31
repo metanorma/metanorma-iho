@@ -272,7 +272,7 @@ RSpec.describe IsoDoc do
           </iso-standard>
     OUTPUT
 
-    pres_output = IsoDoc::Iho::PresentationXMLConvert
+    pres_output = Metanorma::Iho::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output

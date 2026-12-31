@@ -43,10 +43,10 @@ module Metanorma
           Metanorma::Iho::Docx::Converter.new(options)
             .convert(inname, isodoc_node, nil, outname)
         when :pdf
-          IsoDoc::Iho::PdfConvert.new(options)
+          Metanorma::Iho::PdfConvert.new(options)
             .convert(inname, isodoc_node, nil, outname)
         when :presentation
-          IsoDoc::Iho::PresentationXMLConvert.new(options)
+          Metanorma::Iho::Presentation::XMLConvert.new(options)
             .convert(inname, isodoc_node, nil, outname)
         else
           super

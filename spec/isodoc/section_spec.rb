@@ -1,6 +1,6 @@
 require "spec_helper"
 
-RSpec.describe IsoDoc::Iho do
+RSpec.describe Metanorma::Iho do
   it "processes section names" do
     input = <<~INPUT
       <iho-standard xmlns="http://riboseinc.com/isoxml">
@@ -375,7 +375,7 @@ RSpec.describe IsoDoc::Iho do
           </bibliography>
        </iho-standard>
     OUTPUT
-    expect(strip_guid(IsoDoc::Iho::PresentationXMLConvert
+    expect(strip_guid(Metanorma::Iho::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
       .sub(%r{<i18nyaml>.*</i18nyaml>}m, "")))
@@ -773,7 +773,7 @@ RSpec.describe IsoDoc::Iho do
           </bibliography>
        </iho-standard>
     OUTPUT
-    expect(strip_guid(IsoDoc::Iho::PresentationXMLConvert
+    expect(strip_guid(Metanorma::Iho::Presentation::XMLConvert
           .new(presxml_options)
           .convert("test", input, true)
           .sub(%r{<i18nyaml>.*</i18nyaml>}m, "")))
@@ -1570,7 +1570,7 @@ RSpec.describe IsoDoc::Iho do
        </iho-standard>
     OUTPUT
 
-    pres_output = IsoDoc::Iho::PresentationXMLConvert
+    pres_output = Metanorma::Iho::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     expect(strip_guid(pres_output
@@ -1991,7 +1991,7 @@ RSpec.describe IsoDoc::Iho do
        </preface>
     OUTPUT
     expect(strip_guid(Nokogiri::XML(
-      IsoDoc::Iho::PresentationXMLConvert
+      Metanorma::Iho::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true),
     )

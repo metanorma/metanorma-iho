@@ -2,7 +2,7 @@
 
 require "spec_helper"
 
-RSpec.describe IsoDoc::Iho do
+RSpec.describe Metanorma::Iho do
   # Resolution-style documents (IALA general-assembly resolutions and
   # their kin) transcribe their content as bare blocks directly under
   # <sections>, with no clause wrappers. The blocks must carry
@@ -20,7 +20,7 @@ RSpec.describe IsoDoc::Iho do
       </sections>
       </iso-standard>
     INPUT
-    pres_output = IsoDoc::Iho::PresentationXMLConvert
+    pres_output = Metanorma::Iho::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     doc = Nokogiri::XML(pres_output)
@@ -41,7 +41,7 @@ RSpec.describe IsoDoc::Iho do
       </sections>
       </iso-standard>
     INPUT
-    pres_output = IsoDoc::Iho::PresentationXMLConvert
+    pres_output = Metanorma::Iho::Presentation::XMLConvert
       .new(presxml_options)
       .convert("test", input, true)
     doc = Nokogiri::XML(pres_output)

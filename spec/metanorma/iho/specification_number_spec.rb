@@ -23,7 +23,7 @@ RSpec.describe Metanorma::Iho::SpecificationNumber do
   end
 
   def presentation_xml(semantic)
-    IsoDoc::Iho::PresentationXMLConvert.new({}).convert("test", semantic, true)
+    Metanorma::Iho::Presentation::XMLConvert.new({}).convert("test", semantic, true)
   end
 
   def html(presentation)

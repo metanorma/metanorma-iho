@@ -13,7 +13,7 @@ module Metanorma
       # with the legacy lib/isodoc/iho tables as the migration fallback.
       PACKAGE_I18N_DIR =
         File.expand_path("../../../data/iho/i18n", __dir__).freeze
-      LEGACY_I18N_DIR = File.expand_path("../../isodoc/iho", __dir__).freeze
+      LEGACY_I18N_DIR = File.expand_path("presentation", __dir__).freeze
       I18N_DIR = File.directory?(PACKAGE_I18N_DIR) ?
         PACKAGE_I18N_DIR : LEGACY_I18N_DIR
 

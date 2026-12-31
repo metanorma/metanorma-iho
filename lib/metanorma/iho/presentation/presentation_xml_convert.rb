@@ -1,20 +1,25 @@
 require_relative "init"
-require "isodoc"
+require "metanorma/presentation"
 require "metanorma-generic"
 
-module IsoDoc
+module Metanorma
   module Iho
+    module Presentation
     # The canonical theme home carrying the flavor's publisher marks:
     # the flavor package's data/iho/outputs/theme/assets/ (mxg #34/#58),
     # with lib/metanorma/iho/themes/iho/assets/ as the legacy fallback.
     PACKAGE_LOGO_DIR =
-      File.expand_path("../../../data/iho/outputs/theme/assets", __dir__).freeze
+      File.expand_path("../../../../data/iho/outputs/theme/assets", __dir__).freeze
     LEGACY_LOGO_DIR =
-      File.expand_path("../../metanorma/iho/themes/iho/assets", __dir__).freeze
+      File.expand_path("../../iho/themes/iho/assets", __dir__).freeze
     LOGO_DIR = (File.directory?(PACKAGE_LOGO_DIR) ?
       PACKAGE_LOGO_DIR : LEGACY_LOGO_DIR).freeze
 
-    class PresentationXMLConvert < IsoDoc::Generic::PresentationXMLConvert
+    class XMLConvert < Metanorma::Generic::PresentationXMLConvert
+      def presentation_xml_converter
+        self.class.new(language: @lang, script: @script)
+      end
+
       def initialize(options)
         super
         @libdir = File.dirname(__FILE__)
@@ -107,7 +112,7 @@ module IsoDoc
       end
 
       def format_personalname(contrib)
-        require_relative "../../metanorma/iho/citation_style"
+        require_relative "../citation_style"
 
         Metanorma::Iho::CitationStyle.new
           .creator_names("<bibitem type='book'>#{contrib.to_xml}</bibitem>")
@@ -225,6 +230,7 @@ module IsoDoc
       end
 
       include Init
+    end
     end
   end
 end

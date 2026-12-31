@@ -1,9 +1,11 @@
-require "isodoc/generic/xref"
-require_relative "../../metanorma/iho/specification_number"
+require "metanorma/presentation"
+require "metanorma/generic/xref"
+require_relative "../specification_number"
 
-module IsoDoc
+module Metanorma
   module Iho
-    class Counter < IsoDoc::XrefGen::Counter
+    module Presentation
+      class Counter < Metanorma::Presentation::XrefGen::Counter
       def increment(node)
         numbered_subclause?(node) and return self
         super
@@ -17,7 +19,7 @@ module IsoDoc
       end
     end
 
-    class Xref < IsoDoc::Generic::Xref
+    class Xref < Metanorma::Generic::Xref
       def clause_counter(num = 0, opts = {})
         Counter.new(num, { numerals: :arabic }.merge(opts))
       end
@@ -197,6 +199,7 @@ module IsoDoc
         super
         sequential_asset_names(clause, container: true)
       end
+    end
     end
   end
 end

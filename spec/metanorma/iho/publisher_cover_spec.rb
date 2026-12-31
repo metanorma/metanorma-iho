@@ -41,7 +41,7 @@ RSpec.describe "publisher cover identity" do
   let(:i18n_obj) { Metanorma::I18n.new("en", "Latn") }
 
   def cover_html
-    pres = IsoDoc::Iho::PresentationXMLConvert.new({})
+    pres = Metanorma::Iho::Presentation::XMLConvert.new({})
       .convert("test", xml, true)
     doc = Metanorma::Iho::Document::Root.from_xml(pres)
     Metanorma::Html::Generator.generate(doc)
@@ -74,9 +74,9 @@ RSpec.describe "publisher cover identity" do
     let(:owner_abbr) { "WMO" }
 
     def labels_for(source)
-      pres = IsoDoc::Iho::PresentationXMLConvert.new({})
+      pres = Metanorma::Iho::Presentation::XMLConvert.new({})
         .convert("test", source, true)
-      host = IsoDoc::Iho::XrefHost.new({})
+      host = Metanorma::Iho::Presentation::XrefHost.new({})
       docxml, = host.convert_init(pres, "test", true)
       host.info(docxml, nil)
       host.labels
