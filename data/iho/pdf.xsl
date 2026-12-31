@@ -4,5 +4,5 @@
      The standard doctype stylesheet is iho.standard.xsl. -->
 <xsl:stylesheet version="1.0"
   xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
-  <xsl:import href="../../lib/isodoc/iho/iho.specification.xsl"/>
+  <xsl:import href="../../lib/metanorma/iho/xsl/iho.specification.xsl"/>
 </xsl:stylesheet>

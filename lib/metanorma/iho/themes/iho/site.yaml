@@ -53,7 +53,7 @@ profiles:
   - name: print-pdf
     kind: pdf
     version: "1"
-    stylesheet: lib/isodoc/iho/iho.specification.xsl
+    stylesheet: lib/metanorma/iho/xsl/iho.specification.xsl
 
 titles:
   - kind: edition

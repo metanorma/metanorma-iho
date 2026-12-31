@@ -64,7 +64,7 @@ boilerplate:
   es: data/iho/boilerplate/boilerplate-es.adoc
 webfont:
   - "https://fonts.googleapis.com/css2?family=Fira+Code&display=swap"
-pdf_stylesheet: lib/isodoc/iho/iho.specification.xsl
+pdf_stylesheet: lib/metanorma/iho/xsl/iho.specification.xsl
 docid_template: "{% if docnumeric %}{% if seriesabbr %}{{seriesabbr}}{%else%}S{%endif%}-{{ docnumeric }}{% if stageabbr %}({{ stageabbr }}){%endif%}{% endif %}"
 published_stages:
   - in-force
