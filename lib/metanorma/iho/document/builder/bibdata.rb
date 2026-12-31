@@ -250,10 +250,33 @@ module Metanorma
           end
 
           def publisher_organization
-            B::Organization.new(
+            attrs = {
               name: [B::TypedLocalizedString.new(content: organization_long)],
               abbreviation: B::LocalizedString.new(content: organization_short),
+            }
+            if (logo = publisher_logo)
+              attrs[:logo] = [logo]
+            end
+            B::Organization.new(**attrs)
+          end
+
+          # The flavor's publisher logo asset, when its configuration names
+          # one (IALA does; IHO does not).
+          def publisher_logo_path
+            nil
+          end
+
+          def publisher_logo
+            path = publisher_logo_path.to_s
+            return nil if path.empty?
+
+            image = ::Metanorma::Document::Relaton::LogoImage.new(
+              src: path,
+              mimetype: "image/svg+xml",
+              inline_svg: ::Metanorma::Document::Builder::SvgImages
+                .inline_content(path, attr("docdir") || Dir.pwd),
             )
+            B::Logo.new(image: image)
           end
 
           def organization_long
