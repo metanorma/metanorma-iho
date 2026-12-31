@@ -1,4 +1,3 @@
-require "asciidoctor" unless defined? Asciidoctor::Converter
 require "metanorma-generic"
 require_relative "metanorma/iho/converter"
 require_relative "metanorma/iho/cleanup"
