@@ -166,11 +166,11 @@ RSpec.describe Metanorma::Iho do
     XML
 
     fr = IsoDoc::Iho::Metadata.new("fr", "Latn", nil,
-                                   IsoDoc::I18n.new("fr", "Latn"))
+                                   Metanorma::I18n.new("fr", "Latn"))
     en = IsoDoc::Iho::Metadata.new("en", "Latn", nil,
-                                   IsoDoc::I18n.new("en", "Latn"))
+                                   Metanorma::I18n.new("en", "Latn"))
     es = IsoDoc::Iho::Metadata.new("es", "Latn", nil,
-                                   IsoDoc::I18n.new("es", "Latn"))
+                                   Metanorma::I18n.new("es", "Latn"))
 
     expect(fr.localized_title(xml, "main").text).to eq("Titre français")
     expect(fr.localized_title(xml, "title-part").text)

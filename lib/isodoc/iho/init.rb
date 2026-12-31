@@ -18,7 +18,7 @@ module IsoDoc
 
       def i18n_init(lang, script, locale, i18nyaml = nil)
         i18ns = [i18nyaml, flavor_i18nyaml(lang), @i18nyaml]
-        @i18n = I18n.new(lang, script, locale: locale, i18nyaml: i18ns)
+        @i18n = Metanorma::I18n.new(lang, script, locale: locale, i18nyaml: i18ns)
       end
 
       # The flavour ships English, French and Spanish strings, selected

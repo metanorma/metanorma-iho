@@ -101,7 +101,7 @@ module IsoDoc
         end
       end
 
-      include ::IsoDoc::Function::Utils
+      include ::IsoDoc::PresentationFunction::Utils
     end
   end
 end

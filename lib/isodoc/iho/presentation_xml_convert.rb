@@ -120,7 +120,7 @@ module IsoDoc
       end
 
       def ddMMMyyyy(isodate)
-        IsoDoc::ExtendedDateFormatter.format_iso_date(
+        Metanorma::I18n::ExtendedDateFormatter.format_iso_date(
           isodate,
           lang: @lang,
           year: "%Y",

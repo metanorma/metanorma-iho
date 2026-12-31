@@ -38,7 +38,7 @@ RSpec.describe "publisher cover identity" do
     XML
   end
 
-  let(:i18n_obj) { IsoDoc::I18n.new("en", "Latn") }
+  let(:i18n_obj) { Metanorma::I18n.new("en", "Latn") }
 
   def cover_html
     pres = IsoDoc::Iho::PresentationXMLConvert.new({})
