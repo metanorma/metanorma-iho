@@ -53,9 +53,6 @@ committees:
     full_name: Worldwide ENC Database Working Group
   - code: wwnws
     full_name: Worldwide Navigational Warning Service Sub-Committee
-htmlcoverpage: lib/isodoc/iho/html/html_iho_titlepage.html
-htmlintropage: lib/isodoc/iho/html/html_iho_intro.html
-htmlstylesheet: lib/isodoc/iho/html/htmlstyle.scss
 html_bodyfont: '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"'
 html_headerfont: '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"'
 html_monospacefont: '"Fira Code",Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace'
