@@ -2,6 +2,7 @@
 
 require "liquid"
 require "metanorma/standoc"
+require_relative "../specification_number"
 
 module Metanorma
   module Iho
@@ -24,6 +25,80 @@ module Metanorma
                 "The IHO document model needs the flavor converter" unless @converter
 
           Bibdata.build(@node, converter: @converter, document: document)
+        end
+
+        # ---- S-4 authored numbers ----------------------------------------
+
+        # S-4 Part documents assign their own section and specification
+        # numbers (metanorma-iho#657): the legacy semantic-XML cleanup
+        # (Cleanup#s4_clause_numbers_cleanup) moved the authored number from
+        # the clause title into the clause's number attribute, where the
+        # numbering and the label style read it. Do the same on the model.
+        S4_DOCNUMBER = "4".freeze
+
+        SECTION_NUMBER_PREFIX = /
+          \A(?:Section|Sección)[[:space:]]+
+          (?<number>\d00)
+          [[:space:]]*[-–—][[:space:]]*
+        /x
+
+        FIRST_WORD = /\A(?<number>\S+)(?:[[:space:]]+|\z)/
+
+        def section_model(node, at, parent)
+          section = super
+          move_s4_title_number_to_clause(section, node, parent)
+          section
+        end
+
+        def move_s4_title_number_to_clause(section, node, parent)
+          part = s4_part or return
+          prefix = s4_title_number_prefix(node, parent, part) or return
+          section.number = prefix[:number]
+          strip_s4_title_prefix(section, prefix[:length])
+        end
+
+        def s4_part
+          return nil unless @node&.attr("docnumber").to_s == S4_DOCNUMBER
+
+          part = @node.attr("partnumber").to_s
+          part.empty? ? nil : part
+        end
+
+        def s4_title_number_prefix(node, parent, part)
+          title = node.title.to_s
+          if parent.nil?
+            match = SECTION_NUMBER_PREFIX.match(title) or return nil
+            { number: match[:number], length: match[0].length }
+          else
+            match = FIRST_WORD.match(title) or return nil
+            word = match[:number]
+            return nil unless SpecificationNumber.valid?(word, part: part)
+
+            { number: word, length: match[0].length }
+          end
+        end
+
+        def strip_s4_title_prefix(section, length)
+          title = section.title or return
+          remaining = length
+          updated = Array(title.text).each_with_object([]) do |run, out|
+            text = run.to_s
+            if remaining.positive?
+              if text.length <= remaining
+                remaining -= text.length
+                next
+              end
+              text = text[remaining..]
+              remaining = 0
+            end
+            out << text
+          end
+          if updated.all? { |run| run.strip.empty? } &&
+              ordered_elements(title).empty?
+            section.title = nil
+          else
+            title.text = updated
+          end
         end
 
         # ---- body and front matter ---------------------------------------

@@ -146,10 +146,39 @@ module Metanorma
 
           # ---- identifiers ----
 
+          # A document carrying structured identifier parts (Part, Annex,
+          # Appendix, Supplement) appends them to its primary identifier and
+          # keeps the bare identifier as the parent document's, as the legacy
+          # semantic-XML cleanup did (Cleanup#bibdata_docidentifier_i18n).
+          ID_LABELS = {
+            "appendix-id" => "Appendix",
+            "partnumber" => "Part",
+            "annex-id" => "Annex",
+            "supplement-id" => "Suppl",
+          }.freeze
+
           def identifiers
-            [B::Docidentifier.new(type: identifier_type,
-                                  content: primary_identifier,
-                                  primary: true)]
+            id = B::Docidentifier.new(type: identifier_type,
+                                      content: primary_identifier,
+                                      primary: true)
+            parts = identifier_parts
+            return [id] if parts.empty?
+
+            parent = B::Docidentifier.new(
+              type: "#{identifier_type}-parent-document",
+              content: id.content,
+            )
+            id.content = "#{id.content} #{parts.join(' ')}"
+            [id, parent]
+          end
+
+          def identifier_parts
+            ID_LABELS.filter_map do |field, label|
+              value = attr(field)
+              next if value.nil? || value.to_s.empty?
+
+              "#{label} #{value}"
+            end
           end
 
           def identifier_type

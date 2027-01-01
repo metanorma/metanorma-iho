@@ -32,8 +32,8 @@ RSpec.describe Metanorma::Iho::Document::Builder do
     core::ParagraphBlock.new(children: [core::TextContent.new(text: text)])
   end
 
-  def section(title, children)
-    core::SectionElement.new(title: title, level: 1, children: children)
+  def section(title, children, level: 1)
+    core::SectionElement.new(title: title, level: level, children: children)
   end
 
   def build(*children)
@@ -93,6 +93,78 @@ RSpec.describe Metanorma::Iho::Document::Builder do
       expect(org.subdivision.map(&:type)).to eq(%w[Committee Workgroup])
       expect(org.subdivision.map { |s| s.name.first.content })
         .to eq(%w[ircc msdiwg])
+    end
+  end
+
+  describe "an S-4 Part document" do
+    let(:attributes) do
+      {
+        "series" => "S",
+        "docnumber" => "4",
+        "partnumber" => "B",
+        "doctype" => "specification",
+        "edition" => "4.10.0",
+        "published-date" => "2026-03-01",
+        "copyright-year" => "2026",
+        "status" => "in-force",
+        "committee" => "hssc",
+        "workgroup" => "ncwg",
+        "language" => "en",
+        "mn-document-class" => "iho",
+      }
+    end
+
+    it "appends the Part to the primary identifier and keeps the parent identifier" do
+      bibdata = build(section("Scope", [paragraph("The scope.")])).bibdata
+      identifiers = bibdata.docidentifier
+      expect(identifiers.size).to eq(2)
+      expect(identifiers.first.content).to eq("S-4 Part B")
+      expect(identifiers.first.type).to eq("IHO")
+      expect(identifiers.first.primary).to be(true)
+      expect(identifiers.last.content).to eq("S-4")
+      expect(identifiers.last.type).to eq("IHO-parent-document")
+    end
+
+    it "moves authored Section and specification numbers into the clause number" do
+      root = build(
+        section("Section 400 - Hydrography and Aids to Navigation", [
+                 section("B-400 Hydrography and Aids to Navigation", [
+                           section("B-401 Levels of Detail Charted", [
+                                     section("B-401.1", [], level: 4),
+                                   ], level: 3),
+                         ], level: 2),
+               ]),
+      )
+      top = root.sections.clause.first
+      expect(top.number).to eq("400")
+      expect(top.title.text.join).to eq("Hydrography and Aids to Navigation")
+      b400 = top.clause.first
+      expect(b400.number).to eq("B-400")
+      expect(b400.title.text.join).to eq("Hydrography and Aids to Navigation")
+      b401 = b400.clause.first
+      expect(b401.number).to eq("B-401")
+      expect(b401.title.text.join).to eq("Levels of Detail Charted")
+      b4011 = b401.clause.first
+      expect(b4011.number).to eq("B-401.1")
+      expect(b4011.title).to be_nil
+    end
+
+    it "leaves a top-level section whose title has no authored Section number unchanged" do
+      root = build(section("Appendix A - Style Sheet", [paragraph("Body.")]))
+      top = root.sections.clause.first
+      expect(top.number).to be_nil
+      expect(top.title.text.join).to start_with("Appendix A")
+      expect(top.title.text.join).to include("Style Sheet")
+    end
+
+    it "leaves a document without an S-4 part unchanged" do
+      attributes.delete("partnumber")
+      attributes["docnumber"] = "17"
+      attributes["series"] = "C"
+      root = build(section("B-401 Levels of Detail Charted", [paragraph("Body.")]))
+      clause = root.sections.clause.first
+      expect(clause.number).to be_nil
+      expect(clause.title.text.join).to eq("B-401 Levels of Detail Charted")
     end
   end
 
