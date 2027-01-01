@@ -12,6 +12,7 @@ gem "metanorma-plugin-lutaml", github: "metanorma/metanorma-plugin-lutaml", bran
 # (metanorma-document#215 item 5); dev-bundle test dependency only
 # 0.1.20 adds Labeller parent_separator, for subfigures "1-1-1"
 gem "kaleidl", "~> 0.1", ">= 0.1.20"
+gem "nokogiri", group: :test
 
 group :development, :test do
   gem "rubocop-rake"
